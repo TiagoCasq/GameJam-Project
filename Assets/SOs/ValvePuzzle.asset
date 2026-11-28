@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 708dde23bd517f448a9dc736248fb2b5, type: 3}
   m_Name: ValvePuzzle
   m_EditorClassIdentifier: Assembly-CSharp::ValvePuzzle
-  PlaceLocations:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  valveAmountForTarget: 2
+  targetReached: 1
+  valveTurnedAmount: 2
