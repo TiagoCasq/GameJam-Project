@@ -2,7 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class PuzzleTargetBehaviour : MonoBehaviour
+public class ValvePuzzleTargetBehaviour : MonoBehaviour
 {
     [SerializeField] private ValvePuzzle AssociatedPuzzle;
     [SerializeField] private Material doneMat;

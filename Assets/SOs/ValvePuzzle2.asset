@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: ValvePuzzle2
   m_EditorClassIdentifier: Assembly-CSharp::ValvePuzzle
   valveAmountForTarget: 1
-  targetReached: 0
-  valveTurnedAmount: 0
+  targetReached: 1
+  valveTurnedAmount: 1
