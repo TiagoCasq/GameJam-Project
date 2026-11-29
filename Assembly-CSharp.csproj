@@ -52,6 +52,7 @@
     <Compile Include="Assets\Scripts\PauseUIBehaviour.cs" />
     <Compile Include="Assets\Scripts\ToggleAble.cs" />
     <Compile Include="Assets\Scripts\Interaction.cs" />
+    <Compile Include="Assets\Scripts\PipePuzzle.cs" />
     <Compile Include="Assets\Scripts\Collectible.cs" />
     <Compile Include="Assets\Scripts\SettingsUIBehaviour.cs" />
     <Compile Include="Assets\Scripts\PlayerCameraControl.cs" />

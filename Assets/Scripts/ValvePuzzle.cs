@@ -1,12 +1,14 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Valve Puzzle", menuName = "New Valve Puzzle")]
-public class ValvePuzzle : ScriptableObject
+
+public class ValvePuzzle : MonoBehaviour
 {
 
     [SerializeField] private int valveAmountForTarget;
     [SerializeField] private bool targetReached = false;
     [SerializeField ]private int valveTurnedAmount;
+
+    [SerializeField] private bool puzzleEnabled = false;
 
     public void TurnValve(bool TurnState)
     {
@@ -23,23 +25,34 @@ public class ValvePuzzle : ScriptableObject
 
     public void CheckTurnedValves()
     {
-        if (valveTurnedAmount == valveAmountForTarget && !targetReached)
+        if(puzzleEnabled == true)
         {
-            targetReached = true;
-            
-           
-            Debug.Log("Did something");
 
-        }
-        else if(valveTurnedAmount < valveAmountForTarget && targetReached || valveTurnedAmount > valveAmountForTarget && targetReached)
-        {
-            targetReached = false;
-            
-            
-            Debug.Log("Undid something");
+            if (valveTurnedAmount == valveAmountForTarget && !targetReached)
+            {
+                targetReached = true;
+
+
+                Debug.Log("Did something");
+
+            }
+            else if (valveTurnedAmount < valveAmountForTarget && targetReached || valveTurnedAmount > valveAmountForTarget && targetReached)
+            {
+                targetReached = false;
+
+
+                Debug.Log("Undid something");
+
+            }
 
         }
         
+    }
+
+    public void ActivatePuzzle()
+    {
+        puzzleEnabled = true;
+        CheckTurnedValves();
     }
 
     public bool CheckCondition()

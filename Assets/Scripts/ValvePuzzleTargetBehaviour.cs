@@ -31,12 +31,15 @@ public class ValvePuzzleTargetBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
-        active = AssociatedPuzzle.CheckCondition();
-        if(active != activeCheck)
+        if(AssociatedPuzzle != null)
         {
-            activeCheck = active;
-            DoAction(active);
+            active = AssociatedPuzzle.CheckCondition();
+            if (active != activeCheck)
+            {
+                activeCheck = active;
+                DoAction(active);
+            }
         }
+        
     }
 }
