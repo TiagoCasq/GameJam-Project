@@ -1,41 +1,55 @@
-using System;
+using NUnit.Framework;
+using System.Linq;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class RandomSpawnBehaviour : MonoBehaviour
 {
     [SerializeField] private GameObject[] SpawnableItems;
+    private List<GameObject> Spawnables;
     [SerializeField] private SpawnLimits ItemSpawnLimits;
+
+    private int ChosenIndex;
+    private GameObject ChosenObject;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
-        for (int i = 0; i < SpawnableItems.Length; i++)
+        Spawnables = SpawnableItems.ToList();
+
+        ChosenIndex = Random.Range(0, SpawnableItems.Length-1);
+
+        ChosenObject = SpawnableItems[ChosenIndex];
+
+        ItemSpawnLimits.IsSpawnable(ChosenObject, this);
+
+    }
+
+    public void TakeDecision(bool feedback)
+    {
+        if (feedback == true)
         {
 
-            GameObject ChosenObject = SpawnableItems[i];
+            Instantiate(ChosenObject, transform.position, transform.rotation);
 
-            bool Spawnable = ItemSpawnLimits.IsSpawnable(ChosenObject);
+        }
+        else
+        {
+            Spawnables.Remove(ChosenObject);
 
-            if (Spawnable == true)
+            if (Spawnables != null && Spawnables.Count > 0)
             {
+                ChosenIndex = Random.Range(0, Spawnables.Count - 1);
 
-                Instantiate(SpawnableItems[i], this.transform);
-                return;
+                ChosenObject = Spawnables[ChosenIndex];
 
+                ItemSpawnLimits.IsSpawnable(ChosenObject, this);
             }
 
         }
 
     }
-
-    private void TakeDecision(bool feedback)
-    {
-
-
-
-    }
-    
 
     // Update is called once per frame
     void Update()

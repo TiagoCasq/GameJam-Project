@@ -29,42 +29,21 @@ public class SpawnLimits : MonoBehaviour
             AmountSpawned[i] = 0;
         }
 
-
     }
 
-    private float timer;
-    IEnumerator Wait()
+    public IEnumerator Check(GameObject Item, RandomSpawnBehaviour AssociatedScript)
     {
-        timer = 0;
+        float timer = 0;
 
-        while(timer < 2)
+        float randomTimer = Random.Range(1, 10);
+
+        //Debug.Log(randomTimer + " | " + AssociatedScript.gameObject.name);
+
+        while (timer < randomTimer)
         {
-            timer += Time.deltaTime;
-
-
+            timer += 1;
             yield return new WaitForEndOfFrame();
         }
-
-        
-
-    }
-
-    public void QueueSpawns(Dictionary<RandomSpawnBehaviour, GameObject> SpawnRequest)
-    {
-
-        SpawnRequests.Add(SpawnRequest);
-
-        SpawnRequestsBuffer = SpawnRequests;
-
-        StopCoroutine(Wait());
-        StartCoroutine(Wait());
-
-    }
-
-    public bool IsSpawnable(GameObject Item)
-    {
-
-        
 
         if (ItemPrefabs.Contains<GameObject>(Item))
         {
@@ -76,19 +55,29 @@ public class SpawnLimits : MonoBehaviour
 
             if (currentSpawned == MaxSpawns)
             {
-                return false;
+                AssociatedScript.TakeDecision(false);
             }
             else
             {
                 AmountSpawned[index]++;
-                return true;
+                AssociatedScript.TakeDecision(true);
             }
 
-        } else
-        {
-            return false;
         }
-        
+        else
+        {
+            AssociatedScript.TakeDecision(false);
+        }
+
+    }
+
+
+    public void IsSpawnable(GameObject Item, RandomSpawnBehaviour AssociatedScript)
+    {
+
+        RandomSpawnBehaviour script = AssociatedScript;
+
+        StartCoroutine(Check(Item, script));
 
     }
 
