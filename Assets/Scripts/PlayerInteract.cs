@@ -59,7 +59,7 @@ public class PlayerInteract : MonoBehaviour
                     }
                 }
 
-                Debug.Log(CurrentCollider);
+                //Debug.Log(CurrentCollider);
             } 
             else
             {
