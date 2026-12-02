@@ -14,6 +14,9 @@ public class MainInput : MonoBehaviour
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
 
+    [SerializeField] private Animator Right_Animator;
+    [SerializeField] private Animator Left_Animator;
+
     public static MainInput InputHandler { get; private set; }
 
     private InputAction Book_Trigger;
@@ -61,8 +64,14 @@ public class MainInput : MonoBehaviour
     {
         if (Book_Trigger.WasPressedThisFrame())
         {
-            Book.SetActive(!Book_Equipped);
+            //Book.SetActive(!Book_Equipped);
             Book_Equipped = !Book_Equipped;
+            Right_Animator.SetBool("Open", Book_Equipped);
+            if (!Book_Equipped)
+            {
+                Right_Animator.SetTrigger("Close");
+            }
+
         }
 
         if (Book_Equipped)
@@ -74,6 +83,8 @@ public class MainInput : MonoBehaviour
                     CyclePages(false);
 
                     Current_Pair++;
+                    Right_Animator.SetTrigger("Flip");
+                    Left_Animator.SetTrigger("Flip");
 
                     CyclePages(true);
                 }
@@ -85,6 +96,8 @@ public class MainInput : MonoBehaviour
                     CyclePages(false);
 
                     Current_Pair--;
+                    Right_Animator.SetTrigger("Flip");
+                    Left_Animator.SetTrigger("Flip");
 
                     CyclePages(true);
                 }
