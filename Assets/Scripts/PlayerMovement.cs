@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,8 +10,13 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private InputActionAsset InputActions;
     [SerializeField] private Transform Camera;
-    [SerializeField] private float velocity;
+    [SerializeField] private float NormalSpeed;
+    [SerializeField] private float SprintModifier;
+
+    private float velocity;
+
     private InputAction moveAction;
+    
     private Vector2 moveDirections;
     private float moveX;
     private float moveY;
@@ -18,6 +24,13 @@ public class PlayerMovement : MonoBehaviour
     
     private Rigidbody rb;
     private Camera playerCam;
+
+    private InputAction sprintAction;
+    private bool isSprinting;
+    [SerializeField] private float maxStamina;
+    [SerializeField] private float minStamina;
+    private float curStamina;
+    private bool Exhausted;
 
     private void OnEnable()
     {
@@ -35,7 +48,8 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         playerCam = GetComponentInChildren<Camera>();
         moveAction = InputSystem.actions.FindAction("Move");
-
+        sprintAction = InputSystem.actions.FindAction("Sprint");
+        curStamina = maxStamina;
     }
 
     void Move()
@@ -47,9 +61,76 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    IEnumerator RegainStamina()
+    {
+        
+        if(curStamina <= 0)
+        {
+            Exhausted = true;
+        }
+
+        while (isSprinting != true)
+        {
+            curStamina += Time.deltaTime;
+
+            if(curStamina >= maxStamina)
+            {
+                curStamina = maxStamina;
+                Exhausted = false;
+                break;
+            }
+
+            yield return new WaitForEndOfFrame();
+        }
+
+    }
+
+    IEnumerator LoseStamina()
+    {
+       
+        while (isSprinting != false)
+        {
+            curStamina -= Time.deltaTime;
+            
+            if(curStamina <= 0)
+            {
+                isSprinting = false;
+                break;
+            }
+
+            yield return new WaitForEndOfFrame();
+        }
+
+        StartCoroutine(RegainStamina());
+
+    }
+
     // Update is called once per frame
     void Update()
     {
+
+        if (sprintAction.IsPressed() == true && moveAction.IsPressed() == true)
+        {
+            if (isSprinting == false && curStamina > minStamina && Exhausted != true)
+            {
+                isSprinting = true;
+                StartCoroutine(LoseStamina());
+
+                float newVelo = NormalSpeed * SprintModifier;
+                velocity = newVelo;
+            }
+            
+        } else {
+
+            isSprinting = false;
+
+        }
+
+        if(isSprinting == false || curStamina <= 0)
+        {
+            velocity = NormalSpeed;
+        }
+
         Vector3 camRight = Camera.right;
 
         camRight.y = 0f;
