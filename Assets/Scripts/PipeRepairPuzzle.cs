@@ -12,7 +12,7 @@ public class PipeRepairPuzzle : MonoBehaviour
 
 
 
-    private string[] PossibleKeyPresses = {"R", "F", "T", "Q", "G", "Y", "H", "K"};
+    private string[] PossibleKeyPresses = {"R", "F", "T", "G", "Y", "H", "K"};
     private string[] LeaveKeys = { "A", "W", "S", "D", "Esc" };
     private string ChosenKey;
     private string PressedKey = null;
