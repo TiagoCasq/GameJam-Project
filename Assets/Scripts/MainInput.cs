@@ -64,7 +64,7 @@ public class MainInput : MonoBehaviour
     {
         if (Book_Trigger.WasPressedThisFrame())
         {
-            //Book.SetActive(!Book_Equipped);
+            Book.SetActive(!Book_Equipped);
             Book_Equipped = !Book_Equipped;
             Right_Animator.SetBool("Open", Book_Equipped);
             if (!Book_Equipped)
