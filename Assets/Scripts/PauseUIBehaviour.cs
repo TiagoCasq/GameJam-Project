@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PauseUIBehaviour : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class PauseUIBehaviour : MonoBehaviour
     [SerializeField] private Canvas settingsUI;
     [SerializeField] private Canvas mainUI;
     [SerializeField] private Canvas interactUI;
+    [SerializeField] private Camera cam;
     private bool gamePaused = false;
     private float pauseCooldown = 0;
     private bool pressed = false;
@@ -20,6 +22,7 @@ public class PauseUIBehaviour : MonoBehaviour
         pauseCanvas = gameObject.GetComponent<Canvas>();
         pauseCanvas.enabled = false;
         pauseAction = InputActions.FindActionMap("Player").FindAction("PauseGame");
+
     }
 
     private void OpenPauseUI()
@@ -49,6 +52,7 @@ public class PauseUIBehaviour : MonoBehaviour
             Cursor.visible = false;
             gamePaused = false;
             Time.timeScale = 1;
+            cam.GetComponent<PlayerCameraControl>().GetFOV();
         }
         else if (btnType == "Settings")
         {
@@ -58,9 +62,9 @@ public class PauseUIBehaviour : MonoBehaviour
         }
         else if (btnType == "Quit")
         {
-            // Voltar menu principal
+            SceneManager.LoadScene(0);
         }
-        
+
 
     }
 
@@ -72,7 +76,7 @@ public class PauseUIBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(!pressed && !onSettings)
+        if (!pressed && !onSettings)
         {
             if (pauseAction.WasPressedThisFrame() && gamePaused == false)
             {
@@ -90,7 +94,7 @@ public class PauseUIBehaviour : MonoBehaviour
                 ClosePauseUI("Resume");
 
             }
-            
+
         }
         else
         {
