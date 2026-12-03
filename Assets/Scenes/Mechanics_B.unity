@@ -6842,7 +6842,7 @@ MonoBehaviour:
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   Camera: {fileID: 330585546}
   NormalSpeed: 3.5
-  SprintModifier: 1.2
+  SprintModifier: 5
   maxStamina: 5
   minStamina: 0.5
 --- !u!54 &1291621592

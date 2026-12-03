@@ -3,11 +3,15 @@
   "WorkspaceRootPath": "C:\\Users\\rodri\\GameJam-Project\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\maininput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\maininput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\ghosthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\ghosthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ghosthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -43,19 +47,32 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "MainInput.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\MainInput.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MainInput.cs",
+              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\MainInput.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MainInput.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAIwFUAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T23:48:47.928Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "GhostEventHandler.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostEventHandler.cs",
               "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
               "RelativeToolTip": "Assets\\Scripts\\GhostEventHandler.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAowCYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAIBZwCYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T22:56:09.563Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "GhostClueSO.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostClueSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostClueSO.cs",
@@ -63,12 +80,11 @@
               "RelativeToolTip": "Assets\\Scripts\\GhostClueSO.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T21:56:51.069Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T21:56:51.069Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Doors.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\Doors.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Doors.cs",
@@ -80,7 +96,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "GhostSO.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostSO.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostSO.cs",
@@ -92,7 +108,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ClueSpawner.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\ClueSpawner.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ClueSpawner.cs",
@@ -104,7 +120,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "GhostClueSpawn.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostClueSpawn.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostClueSpawn.cs",
@@ -112,12 +128,11 @@
               "RelativeToolTip": "Assets\\Scripts\\GhostClueSpawn.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T20:22:08.198Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T20:22:08.198Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "GhostHandler.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostHandler.cs",
@@ -125,8 +140,7 @@
               "RelativeToolTip": "Assets\\Scripts\\GhostHandler.cs",
               "ViewState": "AgIAAKgAAAAAAAAAAAAYwLwAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:33:15.054Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:33:15.054Z"
             }
           ]
         }
