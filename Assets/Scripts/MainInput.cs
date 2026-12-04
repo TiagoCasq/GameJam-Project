@@ -14,6 +14,7 @@ public class MainInput : MonoBehaviour
     [SerializeField] private InputActionAsset InputActions;
     [SerializeField] private Camera Cam;
     [SerializeField] private GameObject IngameCursor;
+    [SerializeField] private Canvas InteractUI;
     [SerializeField] private Clues ClueSO;
     [SerializeField] private PlayerStats PStats;
     [SerializeField] private List<Color> LifeColor;
@@ -30,6 +31,8 @@ public class MainInput : MonoBehaviour
     public static MainInput InputHandler { get; private set; }
 
     private InputAction Book_Trigger;
+    private InputAction MainAction;
+    private InputAction SecondaryAction;
 
     private bool Book_Equipped = false;
     private int Current_Clues = 0;
@@ -72,7 +75,10 @@ public class MainInput : MonoBehaviour
 
         Book_Trigger = InputActions.FindAction("OpenClues");
 
-        RB = GetComponent<Rigidbody>();
+        MainAction = InputActions.FindAction("MainAction");
+        SecondaryAction = InputActions.FindAction("SecondaryAction");
+
+    RB = GetComponent<Rigidbody>();
         Ghost_RB = Ghost.GetComponent<Rigidbody>();
     }
     void Start()
@@ -106,8 +112,10 @@ public class MainInput : MonoBehaviour
             Book.SetActive(!Book_Equipped);
             Book_Equipped = !Book_Equipped;
             Right_Animator.SetBool("Open", Book_Equipped);
+            InteractUI.enabled = false;
             if (!Book_Equipped)
             {
+                InteractUI.enabled = true;
                 Cam.GetComponent<PlayerCameraControl>().enabled = true;
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
@@ -120,7 +128,7 @@ public class MainInput : MonoBehaviour
         if (Book_Equipped)
         {
             
-            if (Input.GetKeyDown(KeyCode.X))
+            if (MainAction.WasPressedThisFrame())
             {
                 if (Current_Pair < MaxPairs)
                 {
@@ -133,7 +141,7 @@ public class MainInput : MonoBehaviour
                     CyclePages(true);
                 }
             }
-            else if (Input.GetKeyDown(KeyCode.Z))
+            else if (SecondaryAction.WasPressedThisFrame())
             {
                 if (Current_Pair > 1)
                 {

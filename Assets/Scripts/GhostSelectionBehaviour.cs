@@ -47,6 +47,21 @@ public class GhostSelectionBehaviour : MonoBehaviour
         GhostSelectionUI.AddOptions(PossibleGhosts);
     }
 
+    public void ConfirmGhost()
+    {
+        string ghost = GHInstance.GetGhost();
+        string selectedGhost = GhostSelectionUI.options[GhostSelectionUI.value].text;
+
+        if(selectedGhost == ghost)
+        {
+            Debug.Log("nice");
+        } else
+        {
+            Debug.Log("Dumbass");
+        }
+
+    }
+
     public void GetEvidenceCheck(bool EvidenceBool, string Evidence)
     {
         if (EvidenceBool == true)
