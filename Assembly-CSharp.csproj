@@ -65,6 +65,8 @@
     <Compile Include="Assets\Scripts\PlayerSurvivalSense.cs" />
     <Compile Include="Assets\Scripts\ToggleAble.cs" />
     <Compile Include="Assets\Scripts\GhostHandler.cs" />
+    <Compile Include="Assets\Scripts\DoorInterface.cs" />
+    <Compile Include="Assets\Scripts\EnemyHitbox.cs" />
     <Compile Include="Assets\Scripts\Interaction.cs" />
     <Compile Include="Assets\Scripts\GhostClueSpawn.cs" />
     <Compile Include="Assets\Scripts\ClueBehaviour.cs" />
@@ -77,6 +79,7 @@
     <Compile Include="Assets\Scripts\RepairablePipeBehaviour.cs" />
     <Compile Include="Assets\Scripts\EnemyControler.cs" />
     <Compile Include="Assets\Scripts\SpawnLimits.cs" />
+    <Compile Include="Assets\Scripts\PlayerStats.cs" />
     <Compile Include="Assets\Scripts\RandomSpawnBehaviour.cs" />
     <Compile Include="Assets\Scripts\GhostClueSO.cs" />
     <Compile Include="Assets\Scripts\Settings.cs" />
@@ -92,6 +95,7 @@
     <Compile Include="Assets\Scripts\GhostSO.cs" />
     <Compile Include="Assets\Scripts\PipeRepairPuzzle.cs" />
     <Compile Include="Assets\Scripts\Inventory.cs" />
+    <Compile Include="Assets\Scripts\PlayerRadius.cs" />
     <Compile Include="Assets\Scripts\Doors.cs" />
     <Compile Include="Assets\Scripts\Double_Doors.cs" />
   </ItemGroup>

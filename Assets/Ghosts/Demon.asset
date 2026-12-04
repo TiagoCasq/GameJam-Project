@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Demon
   m_EditorClassIdentifier: Assembly-CSharp::GhostSO
   Attributes:
-  - Dangerous
+  - Relentless
   - Burn Marks
   - Symbols
   - x

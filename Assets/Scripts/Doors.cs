@@ -3,7 +3,7 @@ using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class Doors : MonoBehaviour, Interaction
+public class Doors : MonoBehaviour, Interaction, DoorInterface
 {
 
     [Header("General")]
@@ -11,12 +11,14 @@ public class Doors : MonoBehaviour, Interaction
     [SerializeField] private float Hold_Duration;
     [SerializeField] private float OpenAngle;
     [SerializeField] private float AnimDuration;
+    [SerializeField] private float RushedAnimDuration;
 
     [Header("Locked Doors")]
     [SerializeField] private bool Locked = false;
     [SerializeField] private string Required_Object = "Empty";
     [SerializeField] private Inventory PlayerInventory;
 
+    private bool Rushed = false;
     private bool Open = false;
     private bool Animating = false;
     private InteractUI InteractionManager;
@@ -29,8 +31,7 @@ public class Doors : MonoBehaviour, Interaction
 
     IEnumerator DoorAnim()
     {
-
-        float AngleIncremental = OpenAngle/AnimDuration;
+        float AngleIncremental = (Rushed) ? OpenAngle / RushedAnimDuration : OpenAngle /AnimDuration;
         float Step = 0;
 
         float current_angle = transform.rotation.eulerAngles.y;
@@ -50,9 +51,28 @@ public class Doors : MonoBehaviour, Interaction
         Open = !Open;
         Animating = false;
         tag = "Interactible";
+        Rushed = false;
 
     }
     
+    public void ForceInteract(bool OpenClose)
+    {
+        if (Locked && PlayerInventory != null)
+        {
+            return;
+        }
+
+        if (OpenClose != Open)
+        {
+            if (!Animating)
+            {
+                Animating = true;
+                tag = "Untagged";
+                Rushed = true;
+                StartCoroutine(DoorAnim());
+            }
+        }
+    }
 
     public void Interact()
     {

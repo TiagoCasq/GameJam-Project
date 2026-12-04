@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SocialPlatforms;
 
 public enum EnemyState
 {
@@ -20,6 +21,11 @@ public class EnemyControler : MonoBehaviour
     [SerializeField] private float viewAngle = 90f;
     [SerializeField] private float losePlayerTimer = 3f;
 
+    [SerializeField] private float ShutDoorMaxChance = 1000f;
+    [SerializeField] private float ShutDoorChance = 5f;
+
+    private float CurrentChance;
+
     private NavMeshAgent _agent;
     private Animator _animator;
     private EnemyState _state = EnemyState.Patrolling;
@@ -28,16 +34,20 @@ public class EnemyControler : MonoBehaviour
     private bool _isWaiting;
     private float _timeSinceLostPlayer;
 
+    private GhostEventHandler GEHandler;
+
     private void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
+        CurrentChance = ShutDoorChance;
     }
     private void Start()
     {
         GotoTheNextPoint();
+        GEHandler = GhostEventHandler.Instance;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
 
@@ -65,8 +75,20 @@ public class EnemyControler : MonoBehaviour
                 }
                 else
                 {
+                    float Chance = Random.Range(0, ShutDoorMaxChance);
 
-                    _timeSinceLostPlayer = 0f;
+                    if (Chance <= ShutDoorChance)
+                    {
+                        Debug.Log("Shut doors");
+                        CurrentChance = ShutDoorChance;
+                        GEHandler.PassiveDoors();
+                    }
+                    else
+                    {
+                        CurrentChance += Time.fixedDeltaTime;
+                    }
+
+                        _timeSinceLostPlayer = 0f;
                 }
 
                 break;

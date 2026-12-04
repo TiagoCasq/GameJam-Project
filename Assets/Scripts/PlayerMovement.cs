@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform Camera;
     [SerializeField] private float NormalSpeed;
     [SerializeField] private float SprintModifier;
+    [SerializeField] private GameObject PlayerRadius;
 
     private float velocity;
 
@@ -31,6 +32,28 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float minStamina;
     private float curStamina;
     private bool Exhausted;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        //Debug.Log("Player Bump");
+
+        if (!isSprinting)
+        {
+            return;
+        }
+
+
+        GameObject Hit = other.gameObject;
+
+        DoorInterface Handler = Hit.GetComponentInParent<DoorInterface>();
+
+        if (Handler == null)
+        {
+            return;
+        }
+
+        Handler.ForceInteract(true);
+    }
 
     private void OnEnable()
     {
@@ -152,6 +175,7 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Move();
+        PlayerRadius.transform.position = transform.position;
     }
 
 
