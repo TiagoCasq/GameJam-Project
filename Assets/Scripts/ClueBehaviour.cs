@@ -6,7 +6,6 @@ public class ClueBehaviour : MonoBehaviour, Interaction
     [SerializeField] private float Hold_Duration = 0f;
     [SerializeField] private string Clue_Name;
     [SerializeField] private string Clue_Description;
-    [SerializeField] private bool DestroyOnUse = false;
 
     private MainInput InputHandler;
 
@@ -20,14 +19,7 @@ public class ClueBehaviour : MonoBehaviour, Interaction
         if (InputHandler != null)
         {
             InputHandler.WriteClue(Clue_Name, Clue_Description, true);
-            if (DestroyOnUse)
-            {
-                Destroy(gameObject);
-            } 
-            else
-            {
-                tag = "Untagged";
-            }
+            Destroy(gameObject); 
         }
         else
         {

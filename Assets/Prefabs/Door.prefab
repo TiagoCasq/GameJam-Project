@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1390261848180316643}
   - component: {fileID: 2942110736860306665}
   - component: {fileID: 6553978117811662115}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Door
   m_TagString: Interactible
   m_Icon: {fileID: 0}
@@ -50,9 +50,6 @@ MonoBehaviour:
   Hold_Duration: 0
   OpenAngle: 90
   AnimDuration: 1
-  Locked: 0
-  Required_Object: Empty
-  PlayerInventory: {fileID: 0}
 --- !u!65 &6553978117811662115
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -85,7 +82,7 @@ GameObject:
   - component: {fileID: 1575028661286139477}
   - component: {fileID: 7925793148129370905}
   - component: {fileID: 7920527649422817368}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: DoorModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}

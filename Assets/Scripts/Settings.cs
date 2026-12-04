@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Settings", menuName = "Settings")]
 public class Settings : ScriptableObject
 {
-    [SerializeField] private float FOV = 90;
+    [SerializeField] float FOV = 90;
 
     public void SetFOV(float value)
     {

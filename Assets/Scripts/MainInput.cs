@@ -9,16 +9,10 @@ public class MainInput : MonoBehaviour
     [SerializeField] private GameObject Book;
     [SerializeField] private TextMeshProUGUI TextTemplate;
     [SerializeField] private InputActionAsset InputActions;
-    [SerializeField] private Camera Cam;
-    [SerializeField] private GameObject IngameCursor;
     [SerializeField] private Clues ClueSO;
-
 
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
-
-    [SerializeField] private Animator Right_Animator;
-    [SerializeField] private Animator Left_Animator;
 
     public static MainInput InputHandler { get; private set; }
 
@@ -67,49 +61,30 @@ public class MainInput : MonoBehaviour
     {
         if (Book_Trigger.WasPressedThisFrame())
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            Cam.GetComponent<PlayerCameraControl>().enabled = false;
-            IngameCursor.SetActive(false);
             Book.SetActive(!Book_Equipped);
             Book_Equipped = !Book_Equipped;
-            Right_Animator.SetBool("Open", Book_Equipped);
-            if (!Book_Equipped)
-            {
-                Cam.GetComponent<PlayerCameraControl>().enabled = true;
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
-                IngameCursor.SetActive(true);
-                Right_Animator.SetTrigger("Close");
-            }
-
         }
 
         if (Book_Equipped)
         {
-            
-            if (Input.GetKeyDown(KeyCode.X))
+            if (InputActions.FindAction("SecondaryAction").WasPressedThisFrame())
             {
                 if (Current_Pair < MaxPairs)
                 {
                     CyclePages(false);
 
                     Current_Pair++;
-                    Right_Animator.SetTrigger("Flip");
-                    Left_Animator.SetTrigger("Flip");
 
                     CyclePages(true);
                 }
             }
-            else if (Input.GetKeyDown(KeyCode.Z))
+            else if (InputActions.FindAction("MainAction").WasPressedThisFrame())
             {
                 if (Current_Pair > 1)
                 {
                     CyclePages(false);
 
                     Current_Pair--;
-                    Right_Animator.SetTrigger("Flip");
-                    Left_Animator.SetTrigger("Flip");
 
                     CyclePages(true);
                 }

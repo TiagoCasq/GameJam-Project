@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6023677621989474314}
   - component: {fileID: 4463404977322703164}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Left
   m_TagString: Interactible
   m_Icon: {fileID: 0}
@@ -64,7 +64,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1740632442917833604}
   - component: {fileID: 3866053766580147280}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Right
   m_TagString: Interactible
   m_Icon: {fileID: 0}
@@ -119,7 +119,7 @@ GameObject:
   - component: {fileID: 196460572416761549}
   - component: {fileID: 1885858651336213479}
   - component: {fileID: 7796908730593490771}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: DoubleDoor
   m_TagString: Interactible
   m_Icon: {fileID: 0}
@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 4188135725896478566}
   - component: {fileID: 6088990703759277019}
   - component: {fileID: 80213649724617529}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: DoorModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -283,7 +283,7 @@ GameObject:
   - component: {fileID: 7799039085410281977}
   - component: {fileID: 4035095594512422495}
   - component: {fileID: 5414513953188316412}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: DoorModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
