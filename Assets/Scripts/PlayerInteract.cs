@@ -1,4 +1,5 @@
 using System;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -59,7 +60,7 @@ public class PlayerInteract : MonoBehaviour
                     }
                 }
 
-                Debug.Log(CurrentCollider);
+                //Debug.Log(CurrentCollider);
             } 
             else
             {

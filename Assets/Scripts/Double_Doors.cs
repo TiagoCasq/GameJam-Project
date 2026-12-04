@@ -3,7 +3,7 @@ using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class Double_Doors : MonoBehaviour, Interaction
+public class Double_Doors : MonoBehaviour, Interaction, DoorInterface
 {
 
     [SerializeField] private string Object_Text;
@@ -50,8 +50,19 @@ public class Double_Doors : MonoBehaviour, Interaction
         Right_Door.gameObject.tag = "Interactible";
         Left_Door.gameObject.tag = "Interactible";
     }
-    
 
+    public void ForceInteract(bool OpenClose)
+    {
+        if (OpenClose != Open)
+        {
+            if (!Animating)
+            {
+                Animating = true;
+                tag = "Untagged";
+                StartCoroutine(DoorAnim());
+            }
+        }
+    }
     public void Interact()
     {
         if (!Animating)

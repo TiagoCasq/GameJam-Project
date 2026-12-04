@@ -3,28 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\rodri\\GameJam-Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\cluebehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cluebehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\playerradius.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playerradius.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\ghosthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ghosthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\enemycontroler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemycontroler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\maininput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\maininput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\clues.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\clues.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\clues.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\inventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\inventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\interactui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\interactui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\playerinteract.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playerinteract.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,84 +38,95 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "InteractUI.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\InteractUI.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\InteractUI.cs",
-              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\InteractUI.cs",
-              "RelativeToolTip": "Assets\\Scripts\\InteractUI.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T18:54:49.74Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ClueBehaviour.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\ClueBehaviour.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\ClueBehaviour.cs",
-              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\ClueBehaviour.cs",
-              "RelativeToolTip": "Assets\\Scripts\\ClueBehaviour.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Title": "PlayerRadius.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\PlayerRadius.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerRadius.cs",
+              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\PlayerRadius.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerRadius.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwCoAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T17:45:26.829Z",
+              "WhenOpened": "2026-12-04T00:53:02.073Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Inventory.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\Inventory.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\Inventory.cs",
-              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\Inventory.cs",
-              "RelativeToolTip": "Assets\\Scripts\\Inventory.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Title": "EnemyControler.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\EnemyControler.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\EnemyControler.cs",
+              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\EnemyControler.cs",
+              "RelativeToolTip": "Assets\\Scripts\\EnemyControler.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAIwFAAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T16:51:07.642Z",
+              "WhenOpened": "2026-12-04T00:42:25.668Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Clues.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\Clues.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\Clues.cs",
-              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\Clues.cs",
-              "RelativeToolTip": "Assets\\Scripts\\Clues.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAvAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "PlayerMovement.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\PlayerMovement.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerMovement.cs",
+              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\PlayerMovement.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerMovement.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAAwKgAAAA7AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T16:49:01.953Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "MainInput.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\MainInput.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\MainInput.cs",
-              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\MainInput.cs",
-              "RelativeToolTip": "Assets\\Scripts\\MainInput.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAIwCsAAABJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T15:09:15.977Z",
+              "WhenOpened": "2026-12-04T00:24:16.46Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "PlayerInteract.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\PlayerInteract.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerInteract.cs",
-              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\PlayerInteract.cs",
-              "RelativeToolTip": "Assets\\Scripts\\PlayerInteract.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "MainInput.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\MainInput.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MainInput.cs",
+              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\MainInput.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MainInput.cs",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAcwCQAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T15:13:36.376Z",
+              "WhenOpened": "2026-12-04T00:21:05.388Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Clues.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\Clues.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Clues.cs",
+              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\Clues.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Clues.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T23:53:11.43Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GhostHandler.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostHandler.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GhostHandler.cs",
+              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostHandler.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GhostHandler.cs",
+              "ViewState": "AgIAALsAAAAAAAAAAAAAwN0AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T23:45:43.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GhostEventHandler.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GhostEventHandler.cs",
+              "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GhostEventHandler.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAADwv3UAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T21:54:56.288Z",
               "EditorCaption": ""
             }
           ]

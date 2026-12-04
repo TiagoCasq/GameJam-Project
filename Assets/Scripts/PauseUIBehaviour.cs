@@ -7,6 +7,7 @@ public class PauseUIBehaviour : MonoBehaviour
     [SerializeField] private Canvas settingsUI;
     [SerializeField] private Canvas mainUI;
     [SerializeField] private Canvas interactUI;
+    [SerializeField] private Camera cam;
     private bool gamePaused = false;
     private float pauseCooldown = 0;
     private bool pressed = false;
@@ -20,6 +21,7 @@ public class PauseUIBehaviour : MonoBehaviour
         pauseCanvas = gameObject.GetComponent<Canvas>();
         pauseCanvas.enabled = false;
         pauseAction = InputActions.FindActionMap("Player").FindAction("PauseGame");
+        
     }
 
     private void OpenPauseUI()
@@ -49,6 +51,7 @@ public class PauseUIBehaviour : MonoBehaviour
             Cursor.visible = false;
             gamePaused = false;
             Time.timeScale = 1;
+            cam.GetComponent<PlayerCameraControl>().GetFOV();
         }
         else if (btnType == "Settings")
         {
