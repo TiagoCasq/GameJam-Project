@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -7,12 +8,16 @@ using UnityEngine.InputSystem;
 public class MainInput : MonoBehaviour
 {
     [SerializeField] private GameObject Book;
+    [SerializeField] private GameObject Ghost;
+    [SerializeField] private Material GemMat;
     [SerializeField] private TextMeshProUGUI TextTemplate;
     [SerializeField] private InputActionAsset InputActions;
     [SerializeField] private Camera Cam;
     [SerializeField] private GameObject IngameCursor;
     [SerializeField] private Clues ClueSO;
-
+    [SerializeField] private PlayerStats PStats;
+    [SerializeField] private List<Color> LifeColor;
+    [SerializeField] private float RotateIncrement = 2f;
 
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
@@ -20,6 +25,8 @@ public class MainInput : MonoBehaviour
     [SerializeField] private Animator Right_Animator;
     [SerializeField] private Animator Left_Animator;
 
+    private Rigidbody RB;
+    private Rigidbody Ghost_RB;
     public static MainInput InputHandler { get; private set; }
 
     private InputAction Book_Trigger;
@@ -30,6 +37,28 @@ public class MainInput : MonoBehaviour
     private int Current_Pair = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    IEnumerator FaceGhost()
+    {
+        float DotProduct = Vector3.Dot(transform.TransformDirection(transform.forward), Ghost.transform.TransformDirection(Ghost.transform.forward));
+        Debug.Log(DotProduct);
+
+        while (DotProduct > -.95)
+        {
+            transform.Rotate(new Vector3(0, RotateIncrement * Time.fixedDeltaTime, 0));
+
+            DotProduct = Vector3.Dot(transform.forward, Ghost.transform.forward);
+            Debug.Log(DotProduct);
+
+            yield return new WaitForFixedUpdate();
+        }
+    }
+
+    public void Hit()
+    {
+        StartCoroutine(FaceGhost());
+        GemMat.SetColor("_EmissionColor", LifeColor[PStats.GetLives() - 1]);
+    }
 
     private void Awake()
     {
@@ -42,6 +71,9 @@ public class MainInput : MonoBehaviour
         MainInput.InputHandler = this;
 
         Book_Trigger = InputActions.FindAction("OpenClues");
+
+        RB = GetComponent<Rigidbody>();
+        Ghost_RB = Ghost.GetComponent<Rigidbody>();
     }
     void Start()
     {

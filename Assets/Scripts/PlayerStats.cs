@@ -17,4 +17,9 @@ public class PlayerStats : ScriptableObject
             SceneManager.LoadScene(0);
         }
     }
+
+    public int GetLives()
+    {
+        return CurrentHealth;
+    }
 }

@@ -8,9 +8,17 @@ using UnityEngine;
 public class GhostHandler : MonoBehaviour
 {
     private Dictionary<string, string[]> GhostTypes = new Dictionary<string, string[]>();
-    
+
+    [Header("Ghost Types")]
     [SerializeField] private List<string> GhostNames;
     [SerializeField] private List<GhostSO> GhostAttributes;
+
+    [Header("Activity Types")]
+    [SerializeField] private List<string> ActivityTypes = new List<string>();
+    [SerializeField] private List<int> ActivityIntervals = new List<int>();
+    [SerializeField] private List<string> ActivityDescriptions = new List<string>();
+
+    [Header("Default")]
     [SerializeField] private int MinClues = 3;
     [SerializeField] private int SpawnChance = 30;
     [SerializeField] private List<string> Spawnable;
@@ -19,10 +27,13 @@ public class GhostHandler : MonoBehaviour
     [SerializeField] private float EventCheck = 10f;
 
     private GhostEventHandler EventHandler;
+    private MainInput PlrInput;
 
     private List<GhostClueSpawn> AvailableSpawns = new List<GhostClueSpawn>();
     private Dictionary<string, int> Spawnable_Stats = new Dictionary<string, int>();
 
+    private string CustomActivity = "null";
+    private int EventCount = 0;
     private int SpawnedClues = 0;
     private string[] Ghost_Names;
     private string Current_Ghost = null;
@@ -85,9 +96,9 @@ public class GhostHandler : MonoBehaviour
 
         foreach(var item in GhostNames)
         {
-            Debug.Log(NameIndex);
-            Debug.Log(GhostAttributes[NameIndex]);
-            Debug.Log(GhostTypes);
+            //Debug.Log(NameIndex);
+            //Debug.Log(GhostAttributes[NameIndex]);
+            //Debug.Log(GhostTypes);
             GhostTypes[item] = GhostAttributes[NameIndex].GetAttributes();
             NameIndex++;
         }
@@ -109,6 +120,15 @@ public class GhostHandler : MonoBehaviour
             if (Spawnable.Contains(item))
             {
                 Spawnable_Stats[item] = 0;
+            }
+
+            Debug.Log(item);
+
+            if (ActivityTypes.Contains(item))
+            {
+                Debug.Log("Contains "+item);
+                CustomActivity = item;
+                EventCheck = ActivityIntervals[ActivityTypes.IndexOf(item)];
             }
         }
 
@@ -179,6 +199,7 @@ public class GhostHandler : MonoBehaviour
 
         CurrentEventChance = BaseEventChance;
         EventHandler = GhostEventHandler.Instance;
+        PlrInput = MainInput.InputHandler;
     }
     // Update is called once per frame
     void FixedUpdate()
@@ -199,6 +220,19 @@ public class GhostHandler : MonoBehaviour
                 CurrentEventChance = BaseEventChance;
                 EventActive = true;
                 EventHandler.RandomEvent();
+                EventCount++;
+
+                if (EventCount > 2)
+                {
+                    if (CustomActivity != "null")
+                    {
+                        return;
+                    }
+
+                    PlrInput.WriteClue(CustomActivity, ActivityDescriptions[ActivityTypes.IndexOf(CustomActivity)], false);
+                    CustomActivity = "null";
+
+                }
                 //Debug.Log("Event");
             }
             else

@@ -7,6 +7,7 @@ public class EnemyHitbox : MonoBehaviour
     [SerializeField] private PlayerStats PStats;
 
     private GhostEventHandler GEventHandler;
+    private MainInput PlrInput;
 
     private void OnTriggerStay(Collider other)
     {
@@ -40,6 +41,11 @@ public class EnemyHitbox : MonoBehaviour
                     Debug.Log("Request end");
                     GEventHandler.EndHaunt();
                 }
+
+                if (PlrInput != null)
+                {
+                    PlrInput.Hit();
+                }
             }
         }
         else
@@ -60,6 +66,7 @@ public class EnemyHitbox : MonoBehaviour
         if (GhostEventHandler.Instance != null)
         {
             GEventHandler = GhostEventHandler.Instance;
+            PlrInput = MainInput.InputHandler;
         }
     }
 
