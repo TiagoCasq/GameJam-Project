@@ -102,6 +102,7 @@ public class GhostSelectionBehaviour : MonoBehaviour
                         } else
                         {
                             AddAble = false;
+                            break;
                         }
 
                 }
