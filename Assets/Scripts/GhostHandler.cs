@@ -32,6 +32,11 @@ public class GhostHandler : MonoBehaviour
 
     public static GhostHandler Instance { get; private set; }
 
+    public List<string> GetAllGhosts()
+    {
+        return Ghost_Names.ToList<string>();
+    }
+
     public string GetGhost()
     {
         return Current_Ghost;
@@ -40,6 +45,11 @@ public class GhostHandler : MonoBehaviour
     public string[] GetAttributes()
     {
         return GhostTypes[Current_Ghost];
+    }
+
+    public string[] GetSpecificAtrributes(string ChosenGhost)
+    {
+        return GhostTypes[ChosenGhost];
     }
 
     public int[] ClueStats()
@@ -118,7 +128,7 @@ public class GhostHandler : MonoBehaviour
             yield return new WaitForEndOfFrame();
         }
 
-        Debug.Log("Proceed");
+        //Debug.Log("Proceed");
 
         List<string> Pool = new List<string>();
 
@@ -127,8 +137,8 @@ public class GhostHandler : MonoBehaviour
             Pool.Add(item.Key);
         }
 
-        Debug.Log(Pool);
-        Debug.Log(AvailableSpawns);
+        //Debug.Log(Pool);
+        //Debug.Log(AvailableSpawns);
 
         for (int i = 0; i < AvailableSpawns.Count; i++)
         {
@@ -182,19 +192,19 @@ public class GhostHandler : MonoBehaviour
         {
             float chance = Random.Range(0, 100);
 
-            Debug.Log("Chance: "+ CurrentEventChance);
+            //Debug.Log("Chance: "+ CurrentEventChance);
 
             if (chance <= CurrentEventChance)
             {
                 CurrentEventChance = BaseEventChance;
                 EventActive = true;
                 EventHandler.RandomEvent();
-                Debug.Log("Event");
+                //Debug.Log("Event");
             }
             else
             {
                 CurrentEventChance += EventIncrement;
-                Debug.Log("Check Fail");
+               //Debug.Log("Check Fail");
             }
 
             TimeSinceEvent = 0;

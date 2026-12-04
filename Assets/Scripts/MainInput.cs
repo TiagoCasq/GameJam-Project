@@ -9,7 +9,10 @@ public class MainInput : MonoBehaviour
     [SerializeField] private GameObject Book;
     [SerializeField] private TextMeshProUGUI TextTemplate;
     [SerializeField] private InputActionAsset InputActions;
+    [SerializeField] private Camera Cam;
+    [SerializeField] private GameObject IngameCursor;
     [SerializeField] private Clues ClueSO;
+
 
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
@@ -64,11 +67,19 @@ public class MainInput : MonoBehaviour
     {
         if (Book_Trigger.WasPressedThisFrame())
         {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            Cam.GetComponent<PlayerCameraControl>().enabled = false;
+            IngameCursor.SetActive(false);
             Book.SetActive(!Book_Equipped);
             Book_Equipped = !Book_Equipped;
             Right_Animator.SetBool("Open", Book_Equipped);
             if (!Book_Equipped)
             {
+                Cam.GetComponent<PlayerCameraControl>().enabled = true;
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+                IngameCursor.SetActive(true);
                 Right_Animator.SetTrigger("Close");
             }
 
@@ -76,7 +87,8 @@ public class MainInput : MonoBehaviour
 
         if (Book_Equipped)
         {
-            if (InputActions.FindAction("SecondaryAction").WasPressedThisFrame())
+            
+            if (Input.GetKeyDown(KeyCode.X))
             {
                 if (Current_Pair < MaxPairs)
                 {
@@ -89,7 +101,7 @@ public class MainInput : MonoBehaviour
                     CyclePages(true);
                 }
             }
-            else if (InputActions.FindAction("MainAction").WasPressedThisFrame())
+            else if (Input.GetKeyDown(KeyCode.Z))
             {
                 if (Current_Pair > 1)
                 {
