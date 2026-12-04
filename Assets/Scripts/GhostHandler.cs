@@ -8,27 +8,17 @@ using UnityEngine;
 public class GhostHandler : MonoBehaviour
 {
     private Dictionary<string, string[]> GhostTypes = new Dictionary<string, string[]>();
-
-    [Header("Ghost Types")]
+    
     [SerializeField] private List<string> GhostNames;
     [SerializeField] private List<GhostSO> GhostAttributes;
-
-    [Header("Activity Types")]
-    [SerializeField] private List<string> ActivityTypes;
-    [SerializeField] private List<float> ActivityIntervals;
-    [SerializeField] private List<string> ActivityDescriptions;
-
-    [Header("Other")]
     [SerializeField] private int MinClues = 3;
     [SerializeField] private int SpawnChance = 30;
     [SerializeField] private List<string> Spawnable;
     [SerializeField] private float BaseEventChance = 10f;
     [SerializeField] private float EventIncrement = 5f;
     [SerializeField] private float EventCheck = 10f;
-    [SerializeField] private Clues ClueSO;
 
     private GhostEventHandler EventHandler;
-    private MainInput PlayerInput;
 
     private List<GhostClueSpawn> AvailableSpawns = new List<GhostClueSpawn>();
     private Dictionary<string, int> Spawnable_Stats = new Dictionary<string, int>();
@@ -40,9 +30,12 @@ public class GhostHandler : MonoBehaviour
     private float TimeSinceEvent = 0;
     private float CurrentEventChance;
 
-    private string CustomActivity = "null";
-
     public static GhostHandler Instance { get; private set; }
+
+    public List<string> GetAllGhosts()
+    {
+        return Ghost_Names.ToList<string>();
+    }
 
     public string GetGhost()
     {
@@ -52,6 +45,11 @@ public class GhostHandler : MonoBehaviour
     public string[] GetAttributes()
     {
         return GhostTypes[Current_Ghost];
+    }
+
+    public string[] GetSpecificAtrributes(string ChosenGhost)
+    {
+        return GhostTypes[ChosenGhost];
     }
 
     public int[] ClueStats()
@@ -130,7 +128,7 @@ public class GhostHandler : MonoBehaviour
             yield return new WaitForEndOfFrame();
         }
 
-        Debug.Log("Proceed");
+        //Debug.Log("Proceed");
 
         List<string> Pool = new List<string>();
 
@@ -139,8 +137,8 @@ public class GhostHandler : MonoBehaviour
             Pool.Add(item.Key);
         }
 
-        Debug.Log(Pool);
-        Debug.Log(AvailableSpawns);
+        //Debug.Log(Pool);
+        //Debug.Log(AvailableSpawns);
 
         for (int i = 0; i < AvailableSpawns.Count; i++)
         {
@@ -181,16 +179,6 @@ public class GhostHandler : MonoBehaviour
 
         CurrentEventChance = BaseEventChance;
         EventHandler = GhostEventHandler.Instance;
-        PlayerInput = MainInput.InputHandler;
-
-        foreach (var item in GhostTypes[Current_Ghost])
-        {
-            if (ActivityTypes.Contains(item))
-            {
-                CustomActivity = item;
-                EventCheck = ActivityIntervals[ActivityTypes.IndexOf(item)];
-            }
-        }
     }
     // Update is called once per frame
     void FixedUpdate()
@@ -212,18 +200,11 @@ public class GhostHandler : MonoBehaviour
                 EventActive = true;
                 EventHandler.RandomEvent();
                 //Debug.Log("Event");
-
-                if (CustomActivity != "null")
-                {
-                    PlayerInput.WriteClue(CustomActivity, ActivityDescriptions[CustomActivity.IndexOf(CustomActivity)], false);
-
-                    CustomActivity = "null";
-                }
             }
             else
             {
                 CurrentEventChance += EventIncrement;
-                //Debug.Log("Check Fail");
+               //Debug.Log("Check Fail");
             }
 
             TimeSinceEvent = 0;
