@@ -17,14 +17,20 @@ public class MainInput : MonoBehaviour
     [SerializeField] private Canvas InteractUI;
     [SerializeField] private Clues ClueSO;
     [SerializeField] private PlayerStats PStats;
+
+    [ColorUsage(true, true)]
     [SerializeField] private List<Color> LifeColor;
     [SerializeField] private float RotateIncrement = 2f;
+    [SerializeField] private float LockTime = 3f;
 
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
 
     [SerializeField] private Animator Right_Animator;
     [SerializeField] private Animator Left_Animator;
+
+    private PlayerMovement PMovement;
+    private PlayerCameraControl PCam;
 
     private Rigidbody RB;
     private Rigidbody Ghost_RB;
@@ -43,22 +49,27 @@ public class MainInput : MonoBehaviour
 
     IEnumerator FaceGhost()
     {
-        float DotProduct = Vector3.Dot(transform.TransformDirection(transform.forward), Ghost.transform.TransformDirection(Ghost.transform.forward));
-        Debug.Log(DotProduct);
+        float TimeElapsed = 0;
 
-        while (DotProduct > -.95)
+        PMovement.enabled = false;
+        PCam.enabled = false;
+
+        while (TimeElapsed < LockTime)
         {
-            transform.Rotate(new Vector3(0, RotateIncrement * Time.fixedDeltaTime, 0));
+            transform.LookAt(Ghost.transform.position);
 
-            DotProduct = Vector3.Dot(transform.forward, Ghost.transform.forward);
-            Debug.Log(DotProduct);
+            TimeElapsed += Time.fixedDeltaTime;
 
             yield return new WaitForFixedUpdate();
         }
+
+        PMovement.enabled = true;
+        PCam.enabled = true;
     }
 
     public void Hit()
     {
+        RB.linearVelocity = Vector3.zero;
         StartCoroutine(FaceGhost());
         GemMat.SetColor("_EmissionColor", LifeColor[PStats.GetLives() - 1]);
     }
@@ -78,8 +89,13 @@ public class MainInput : MonoBehaviour
         MainAction = InputActions.FindAction("MainAction");
         SecondaryAction = InputActions.FindAction("SecondaryAction");
 
-    RB = GetComponent<Rigidbody>();
+        RB = GetComponent<Rigidbody>();
         Ghost_RB = Ghost.GetComponent<Rigidbody>();
+        PMovement = GetComponent<PlayerMovement>();
+        PCam = GetComponentInChildren<PlayerCameraControl>();
+
+        PStats.ResetStats();
+        GemMat.SetColor("_EmissionColor", LifeColor[PStats.GetLives() - 1]);
     }
     void Start()
     {

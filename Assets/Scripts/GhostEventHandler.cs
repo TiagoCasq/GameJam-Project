@@ -151,10 +151,12 @@ public class GhostEventHandler : MonoBehaviour
             return;
         }
 
-        int chance = Random.Range(1, Max_Events);
+        float chance = Random.Range(1, Max_Events);
 
         Debug.Log(chance);
         Debug.Log(Max_Events);
+
+        chance = Mathf.Round(chance);
 
         if (chance == 1)
         {

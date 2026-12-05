@@ -22,4 +22,10 @@ public class PlayerStats : ScriptableObject
     {
         return CurrentHealth;
     }
+
+    public void ResetStats()
+    {
+        CurrentHealth = MaxHealth;
+        return;
+    }
 }

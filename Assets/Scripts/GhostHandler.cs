@@ -41,6 +41,9 @@ public class GhostHandler : MonoBehaviour
     private float TimeSinceEvent = 0;
     private float CurrentEventChance;
 
+    private bool HeatReaction = false;
+    private bool ColdReaction = false;
+
     public static GhostHandler Instance { get; private set; }
 
     public List<string> GetAllGhosts()
@@ -79,6 +82,18 @@ public class GhostHandler : MonoBehaviour
     public void EndEvent()
     {
         EventActive = false;
+    }
+
+    public void TempReact(string temp)
+    {
+        if (temp == "Heat" && HeatReaction)
+        {
+            Debug.Log("Reacts to heat");
+        }
+        else if (temp == "Cold" && ColdReaction)
+        {
+            Debug.Log("Reacts to cold");
+        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created\
@@ -121,17 +136,21 @@ public class GhostHandler : MonoBehaviour
             {
                 Spawnable_Stats[item] = 0;
             }
-
-            Debug.Log(item);
-
-            if (ActivityTypes.Contains(item))
+            else if (ActivityTypes.Contains(item))
             {
-                Debug.Log("Contains "+item);
+                Debug.Log("Contains " + item);
                 CustomActivity = item;
                 EventCheck = ActivityIntervals[ActivityTypes.IndexOf(item)];
             }
+            else if (item == "Heat")
+            {
+                HeatReaction = true;
+            }
+            else if (item == "Cold")
+            {
+                ColdReaction = true;
+            }
         }
-
         Debug.Log(Current_Ghost);
 
     }
@@ -224,7 +243,7 @@ public class GhostHandler : MonoBehaviour
 
                 if (EventCount > 2)
                 {
-                    if (CustomActivity != "null")
+                    if (CustomActivity == "null")
                     {
                         return;
                     }

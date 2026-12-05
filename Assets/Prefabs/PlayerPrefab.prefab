@@ -3591,7 +3591,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3396645249890231251}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: -17.3}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
@@ -5092,6 +5092,7 @@ Transform:
   m_Children:
   - {fileID: 7624659009892056549}
   - {fileID: 3044206561722065872}
+  - {fileID: 3204106922771994237}
   m_Father: {fileID: 8609818130411545141}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2104095680075336350
@@ -5215,8 +5216,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   Camera: {fileID: 7624659009892056549}
-  NormalSpeed: 3.5
-  SprintModifier: 3
+  NormalSpeed: 16
+  SprintModifier: 2
+  Gravity: 9.8
   PlayerRadius: {fileID: 3469106665240141334}
   maxStamina: 5
   minStamina: 0.5
@@ -5255,13 +5257,15 @@ MonoBehaviour:
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   Cam: {fileID: 7019187106523981052}
   IngameCursor: {fileID: 0}
+  InteractUI: {fileID: 0}
   ClueSO: {fileID: 11400000, guid: 83c1a8ef549bd7f4a81bd23b56f452ec, type: 2}
   PStats: {fileID: 11400000, guid: 6c9967a460beb7e4a8a68f63692c525b, type: 2}
   LifeColor:
-  - {r: 0.7490196, g: 0, b: 0.003921569, a: 1}
-  - {r: 0.7490196, g: 0.5411765, b: 0.08235294, a: 1}
-  - {r: 0.08235294, g: 0.7490196, b: 0.28627452, a: 1}
+  - {r: 5.992157, g: 0, b: 0.03137255, a: 1}
+  - {r: 23.968628, g: 17.317648, b: 2.6352942, a: 1}
+  - {r: 21.082354, g: 191.74902, b: 73.28628, a: 1}
   RotateIncrement: 720
+  LockTime: 3
   Pages:
   - {fileID: 4239916255998868994}
   - {fileID: 8064563943373489225}
@@ -6923,6 +6927,59 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5863354086225915367
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3204106922771994237}
+  - component: {fileID: 955642025753976961}
+  m_Layer: 3
+  m_Name: GroundCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3204106922771994237
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5863354086225915367}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.874, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3346597004215135119}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &955642025753976961
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5863354086225915367}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.17
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5879416571244630450
 GameObject:
   m_ObjectHideFlags: 0

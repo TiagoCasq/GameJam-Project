@@ -12,9 +12,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform Camera;
     [SerializeField] private float NormalSpeed;
     [SerializeField] private float SprintModifier;
+    [SerializeField] private float Gravity;
     [SerializeField] private GameObject PlayerRadius;
+    [SerializeField] private Transform GroundCheck;
 
     private float velocity;
+    private bool Grounded = true;
 
     private InputAction moveAction;
     
@@ -77,8 +80,10 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
+        float FinalSpeed = (velocity * Time.fixedDeltaTime * 10);
+        rb.linearVelocity = new Vector3(moveAmount.x * FinalSpeed, moveAmount.y * Time.fixedDeltaTime * 20, moveAmount.z * FinalSpeed);
 
-        rb.MovePosition(rb.position + moveAmount * (velocity * Time.fixedDeltaTime));
+        //rb.MovePosition(rb.position + moveAmount * (velocity * Time.fixedDeltaTime));
         
         //rb.linearVelocity = (rb.position + moveAmount * (velocity * Time.fixedDeltaTime)).normalized;
 
@@ -168,8 +173,19 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 movement = forwardRelative + rightRelative;
 
-        moveAmount = new Vector3(movement.x, 0, movement.z);  
+        float toGravity = 0;
 
+        Grounded = Physics.SphereCast(GroundCheck.position, .2f, -GroundCheck.up, out RaycastHit hit, .05f);
+
+        if (!Grounded)
+        {
+            toGravity = -Gravity;
+        }
+
+        moveAmount = new Vector3(movement.x, toGravity, movement.z);
+
+        //Debug.Log(moveAmount.y);
+        //Debug.Log(Grounded);
     }
 
     private void FixedUpdate()
