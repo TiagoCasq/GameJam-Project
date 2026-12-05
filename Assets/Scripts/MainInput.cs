@@ -4,28 +4,40 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class MainInput : MonoBehaviour
 {
+
+    [Header("Objects")]
     [SerializeField] private GameObject Book;
     [SerializeField] private GameObject Ghost;
     [SerializeField] private Material GemMat;
+    [SerializeField] private Camera Cam;
+    [SerializeField] private ParticleSystem GhostHitParticles;
+
+    [Header("UI")]
     [SerializeField] private TextMeshProUGUI TextTemplate;
     [SerializeField] private InputActionAsset InputActions;
-    [SerializeField] private Camera Cam;
+    [SerializeField] private Image NotifImage;
+    [SerializeField] private TextMeshProUGUI NotifText;
+    [SerializeField] private float NotifAnimationTime = .5f;
+    [SerializeField] private float NotifLifeTime = 2f;
+    [SerializeField] private float NotifOffset = -250;
     [SerializeField] private GameObject IngameCursor;
     [SerializeField] private Canvas InteractUI;
     [SerializeField] private Clues ClueSO;
-    [SerializeField] private PlayerStats PStats;
-
-    [ColorUsage(true, true)]
-    [SerializeField] private List<Color> LifeColor;
-    [SerializeField] private float RotateIncrement = 2f;
-    [SerializeField] private float LockTime = 3f;
-
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
 
+    [Header("Hit System")]
+    [ColorUsage(true, true)]
+    [SerializeField] private List<Color> LifeColor;
+    [SerializeField] private PlayerStats PStats;
+    [SerializeField] private float RotateIncrement = 2f;
+    [SerializeField] private float LockTime = 3f;
+
+    [Header("Animating")]
     [SerializeField] private Animator Right_Animator;
     [SerializeField] private Animator Left_Animator;
 
@@ -56,7 +68,8 @@ public class MainInput : MonoBehaviour
 
         while (TimeElapsed < LockTime)
         {
-            transform.LookAt(Ghost.transform.position);
+            Vector3 GhostPos = new Vector3(Ghost.transform.position.x, transform.position.y, Ghost.transform.position.z);
+            transform.LookAt(GhostPos, transform.up);
 
             TimeElapsed += Time.fixedDeltaTime;
 
@@ -72,6 +85,9 @@ public class MainInput : MonoBehaviour
         RB.linearVelocity = Vector3.zero;
         StartCoroutine(FaceGhost());
         GemMat.SetColor("_EmissionColor", LifeColor[PStats.GetLives() - 1]);
+
+        ParticleSystem ParticleClone = Instantiate(GhostHitParticles, Ghost.transform.position, Quaternion.identity);
+        ParticleClone.Play();
     }
 
     private void Awake()
@@ -101,12 +117,13 @@ public class MainInput : MonoBehaviour
     {
         if (ClueSO)
         {
-            Dictionary<int, string[]> ClueDictionary = ClueSO.GetClues();
+            ClueSO.Clear();
+            //Dictionary<int, string[]> ClueDictionary = ClueSO.GetClues();
 
-            foreach (var item in ClueDictionary)
-            {
-                WriteClue(item.Value[0], item.Value[1], false);
-            }
+            //foreach (var item in ClueDictionary)
+            //{
+            //    WriteClue(item.Value[0], item.Value[1], false);
+            //}
         }
     }
 
@@ -173,6 +190,46 @@ public class MainInput : MonoBehaviour
         }
     }
 
+    IEnumerator PopClue(string ClueName)
+    {
+        NotifText.text = ClueName;
+
+        float Height = NotifImage.rectTransform.rect.height;
+        NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, -Height);
+
+        float Increment = 0;
+        float ChangePace = ((Height * 1.5f) / (60 * NotifAnimationTime)) * 50f;
+
+        while (Increment < Height * 1.5f)
+        {
+            Increment += ChangePace * Time.deltaTime;
+            NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, -Height + Increment);
+
+            yield return new WaitForEndOfFrame();
+        }
+
+        NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, Height / 2);
+
+        float TimeElapsed = 0;
+
+        while (TimeElapsed < NotifLifeTime)
+        {
+            TimeElapsed += Time.deltaTime;
+
+            yield return new WaitForEndOfFrame();
+        }
+
+        Increment = 0;
+
+        while (Increment < Height * 1.5f)
+        {
+            Increment += ChangePace * Time.deltaTime;
+            NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, Height / 2 - Increment);
+
+            yield return new WaitForEndOfFrame();
+        }
+    }
+
     //Book Visuals
     public void WriteClue(string NewClue, string NewDescription, bool Save)
     {
@@ -199,5 +256,7 @@ public class MainInput : MonoBehaviour
         {
             ClueSO.AddClue(NewClue, NewDescription);
         }
+
+        StartCoroutine(PopClue(NewClue));
     }
 }

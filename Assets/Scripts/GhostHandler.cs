@@ -18,7 +18,7 @@ public class GhostHandler : MonoBehaviour
     [SerializeField] private List<int> ActivityIntervals = new List<int>();
     [SerializeField] private List<string> ActivityDescriptions = new List<string>();
 
-    [Header("Default")]
+    [Header("Other")]
     [SerializeField] private int MinClues = 3;
     [SerializeField] private int SpawnChance = 30;
     [SerializeField] private List<string> Spawnable;

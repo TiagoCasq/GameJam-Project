@@ -38,7 +38,7 @@ public class Double_Doors : MonoBehaviour, Interaction, DoorInterface
             Step += (math.abs(AngleIncremental)) * Time.deltaTime;
             Right_Door.rotation = (!Open) ? Quaternion.Euler(0, current_angle + Step, 0) : Quaternion.Euler(0, current_angle - Step, 0);
             Left_Door.rotation = (!Open) ? Quaternion.Euler(0, lCurrent_angle - Step, 0) : Quaternion.Euler(0, lCurrent_angle + Step, 0);
-            Debug.Log(Step);
+            //Debug.Log(Step);
             yield return new WaitForFixedUpdate();
         }
 
