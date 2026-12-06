@@ -13,6 +13,9 @@ public class GhostSelectionBehaviour : MonoBehaviour
 
     [SerializeField] private TMP_Dropdown GhostSelectionUI;
     [SerializeField] private Toggle[] Evidences;
+    [SerializeField] private Canvas EndingScreen;
+    [SerializeField] private TMP_Text GameResult;
+    [SerializeField] private TMP_Text CorrectGhost;
 
     private List<string> AllGhosts;
     private List<string> PossibleGhosts;
@@ -54,10 +57,19 @@ public class GhostSelectionBehaviour : MonoBehaviour
 
         if(selectedGhost == ghost)
         {
+            Time.timeScale = 0f;
+            EndingScreen.enabled = true;
+            GameResult.text = "You guessed it right!";
             Debug.Log("nice");
+
         } else
         {
             Debug.Log("Dumbass");
+            Time.timeScale = 0f;
+            GameResult.text = "You guessed the wrong ghost";
+            CorrectGhost.text = "The correct ghost was: " + ghost;
+            CorrectGhost.enabled = true;
+            EndingScreen.enabled = true;
         }
 
     }

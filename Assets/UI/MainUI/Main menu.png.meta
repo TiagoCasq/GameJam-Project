@@ -1,23 +1,15 @@
 fileFormatVersion: 2
 guid: eb1cba3fbb21c874b9cb0aefd9ef4255
 TextureImporter:
-<<<<<<< HEAD
-  internalIDToNameTable: []
-=======
   internalIDToNameTable:
   - first:
       213: -2986818500251847579
     second: Main menu_0
->>>>>>> bece1f155993817920d2297a80243ec3c8b68a8e
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-<<<<<<< HEAD
-    enableMipMap: 1
-=======
     enableMipMap: 0
->>>>>>> bece1f155993817920d2297a80243ec3c8b68a8e
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -48,15 +40,6 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-<<<<<<< HEAD
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
-  nPOTScale: 1
-  lightmap: 0
-  compressionQuality: 50
-  spriteMode: 0
-=======
     wrapU: 1
     wrapV: 1
     wrapW: 0
@@ -64,7 +47,6 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
->>>>>>> bece1f155993817920d2297a80243ec3c8b68a8e
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -73,15 +55,9 @@ TextureImporter:
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-<<<<<<< HEAD
-  alphaIsTransparency: 0
-  spriteTessellationDetail: -1
-  textureType: 0
-=======
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
   textureType: 8
->>>>>>> bece1f155993817920d2297a80243ec3c8b68a8e
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -90,16 +66,16 @@ TextureImporter:
   compressionQualitySet: 0
   textureFormatSet: 0
   ignorePngGamma: 0
-  applyGammaDecoding: 0
+  applyGammaDecoding: 1
   swizzle: 50462976
-  cookieLightType: 0
+  cookieLightType: 2
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,7 +88,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -122,9 +98,6 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-<<<<<<< HEAD
-    sprites: []
-=======
     sprites:
     - serializedVersion: 2
       name: Main menu_0
@@ -148,7 +121,6 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
->>>>>>> bece1f155993817920d2297a80243ec3c8b68a8e
     outline: []
     customData: 
     physicsShape: []
@@ -162,12 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-<<<<<<< HEAD
-    nameFileIdTable: {}
-=======
     nameFileIdTable:
       Main menu_0: -2986818500251847579
->>>>>>> bece1f155993817920d2297a80243ec3c8b68a8e
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
