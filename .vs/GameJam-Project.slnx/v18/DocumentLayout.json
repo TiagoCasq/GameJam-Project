@@ -1,17 +1,17 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\rodri\\OneDrive\\Documentos\\GAMEJAM MAIN\\GameJam-Project\\",
+  "WorkspaceRootPath": "C:\\Users\\rodri\\OneDrive\\Imagens\\Documentos\\GitHub\\GameJam-Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rodri\\OneDrive\\Documentos\\GAMEJAM MAIN\\GameJam-Project\\Assets\\Scripts\\PauseUIBehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\PauseUIBehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\rodri\\OneDrive\\Imagens\\Documentos\\GitHub\\GameJam-Project\\Assets\\Scripts\\GameOverScreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\GameOverScreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\rodri\\onedrive\\documentos\\gamejam main\\gamejam-project\\assets\\scripts\\settingsuibehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\settingsuibehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\rodri\\onedrive\\imagens\\documentos\\github\\gamejam-project\\assets\\scripts\\pauseuibehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\pauseuibehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\rodri\\onedrive\\documentos\\gamejam main\\gamejam-project\\assets\\scripts\\mainmenuui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\rodri\\onedrive\\imagens\\documentos\\github\\gamejam-project\\assets\\scripts\\mainmenuui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\mainmenuui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -27,40 +27,42 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "SettingsUIBehaviour.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\OneDrive\\Documentos\\GAMEJAM MAIN\\GameJam-Project\\Assets\\Scripts\\SettingsUIBehaviour.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\SettingsUIBehaviour.cs",
-              "ToolTip": "C:\\Users\\rodri\\OneDrive\\Documentos\\GAMEJAM MAIN\\GameJam-Project\\Assets\\Scripts\\SettingsUIBehaviour.cs",
-              "RelativeToolTip": "Assets\\Scripts\\SettingsUIBehaviour.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAFAAAAAAAAAA==",
+              "Title": "PauseUIBehaviour.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\OneDrive\\Imagens\\Documentos\\GitHub\\GameJam-Project\\Assets\\Scripts\\PauseUIBehaviour.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PauseUIBehaviour.cs",
+              "ToolTip": "C:\\Users\\rodri\\OneDrive\\Imagens\\Documentos\\GitHub\\GameJam-Project\\Assets\\Scripts\\PauseUIBehaviour.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PauseUIBehaviour.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T19:36:42.674Z",
+              "WhenOpened": "2026-12-05T23:43:57.158Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "MainMenuUI.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\OneDrive\\Documentos\\GAMEJAM MAIN\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\OneDrive\\Imagens\\Documentos\\GitHub\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MainMenuUI.cs",
-              "ToolTip": "C:\\Users\\rodri\\OneDrive\\Documentos\\GAMEJAM MAIN\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs",
+              "ToolTip": "C:\\Users\\rodri\\OneDrive\\Imagens\\Documentos\\GitHub\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs",
               "RelativeToolTip": "Assets\\Scripts\\MainMenuUI.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T17:13:21.741Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "PauseUIBehaviour.cs",
-              "DocumentMoniker": "C:\\Users\\rodri\\OneDrive\\Documentos\\GAMEJAM MAIN\\GameJam-Project\\Assets\\Scripts\\PauseUIBehaviour.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\PauseUIBehaviour.cs",
-              "ToolTip": "C:\\Users\\rodri\\OneDrive\\Documentos\\GAMEJAM MAIN\\GameJam-Project\\Assets\\Scripts\\PauseUIBehaviour.cs",
-              "RelativeToolTip": "Assets\\Scripts\\PauseUIBehaviour.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAvAAAAAAAAAA==",
+              "Title": "GameOverScreen.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\OneDrive\\Imagens\\Documentos\\GitHub\\GameJam-Project\\Assets\\Scripts\\GameOverScreen.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GameOverScreen.cs",
+              "ToolTip": "C:\\Users\\rodri\\OneDrive\\Imagens\\Documentos\\GitHub\\GameJam-Project\\Assets\\Scripts\\GameOverScreen.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GameOverScreen.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T20:16:25.916Z",
+              "WhenOpened": "2026-12-05T23:40:01.814Z",
               "EditorCaption": "",
               "OwnerCaption": "%3"
             }
