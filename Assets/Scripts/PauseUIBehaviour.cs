@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PauseUIBehaviour : MonoBehaviour
 {
@@ -21,7 +22,11 @@ public class PauseUIBehaviour : MonoBehaviour
         pauseCanvas = gameObject.GetComponent<Canvas>();
         pauseCanvas.enabled = false;
         pauseAction = InputActions.FindActionMap("Player").FindAction("PauseGame");
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> bece1f155993817920d2297a80243ec3c8b68a8e
     }
 
     private void OpenPauseUI()
@@ -61,9 +66,9 @@ public class PauseUIBehaviour : MonoBehaviour
         }
         else if (btnType == "Quit")
         {
-            // Voltar menu principal
+            SceneManager.LoadScene(0);
         }
-        
+
 
     }
 
@@ -75,7 +80,7 @@ public class PauseUIBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(!pressed && !onSettings)
+        if (!pressed && !onSettings)
         {
             if (pauseAction.WasPressedThisFrame() && gamePaused == false)
             {
@@ -93,7 +98,7 @@ public class PauseUIBehaviour : MonoBehaviour
                 ClosePauseUI("Resume");
 
             }
-            
+
         }
         else
         {
