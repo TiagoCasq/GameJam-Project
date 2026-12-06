@@ -5160,7 +5160,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4469013409884842796}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 10
   m_LinearDamping: 0
   m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -5174,7 +5174,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
@@ -5220,7 +5220,6 @@ MonoBehaviour:
   SprintModifier: 2
   Gravity: 9.8
   PlayerRadius: {fileID: 3469106665240141334}
-  GroundCheck: {fileID: 0}
   maxStamina: 5
   minStamina: 0.5
 --- !u!114 &1858382428562311561
@@ -5254,18 +5253,19 @@ MonoBehaviour:
   Book: {fileID: 2358752520047952216}
   Ghost: {fileID: 0}
   GemMat: {fileID: 2100000, guid: de5e29f276388594e91553394d482b20, type: 2}
-  Cam: {fileID: 7019187106523981052}
-  GhostHitParticles: {fileID: 0}
   TextTemplate: {fileID: 5781053530935459262}
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  NotifImage: {fileID: 0}
-  NotifText: {fileID: 0}
-  NotifAnimationTime: 0.5
-  NotifLifeTime: 2
-  NotifOffset: -250
+  Cam: {fileID: 7019187106523981052}
   IngameCursor: {fileID: 0}
   InteractUI: {fileID: 0}
   ClueSO: {fileID: 11400000, guid: 83c1a8ef549bd7f4a81bd23b56f452ec, type: 2}
+  PStats: {fileID: 11400000, guid: 6c9967a460beb7e4a8a68f63692c525b, type: 2}
+  LifeColor:
+  - {r: 5.992157, g: 0, b: 0.03137255, a: 1}
+  - {r: 23.968628, g: 17.317648, b: 2.6352942, a: 1}
+  - {r: 21.082354, g: 191.74902, b: 73.28628, a: 1}
+  RotateIncrement: 720
+  LockTime: 3
   Pages:
   - {fileID: 4239916255998868994}
   - {fileID: 8064563943373489225}
@@ -5274,13 +5274,6 @@ MonoBehaviour:
   - {fileID: 3130064331851773945}
   - {fileID: 7425784988091555115}
   MaxPairs: 3
-  LifeColor:
-  - {r: 5.992157, g: 0, b: 0.03137255, a: 1}
-  - {r: 23.968628, g: 17.317648, b: 2.6352942, a: 1}
-  - {r: 21.082354, g: 191.74902, b: 73.28628, a: 1}
-  PStats: {fileID: 11400000, guid: 6c9967a460beb7e4a8a68f63692c525b, type: 2}
-  RotateIncrement: 720
-  LockTime: 3
   Right_Animator: {fileID: 3178812506161655600}
   Left_Animator: {fileID: 7152228140952301928}
 --- !u!1 &4471773853094431696
@@ -6960,7 +6953,7 @@ Transform:
   m_GameObject: {fileID: 5863354086225915367}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.798, z: 0}
+  m_LocalPosition: {x: 0, y: -0.874, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6985,7 +6978,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.2
+  m_Radius: 0.17
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5879416571244630450
 GameObject:
