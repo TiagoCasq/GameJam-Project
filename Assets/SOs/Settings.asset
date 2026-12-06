@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66240eb2a2611304da328a44d1aa2dfb, type: 3}
   m_Name: Settings
   m_EditorClassIdentifier: Assembly-CSharp::Settings
+  Mixer: {fileID: 24100000, guid: aeb03652e8aa3254fa74a38117273364, type: 2}
+  FOV: 90

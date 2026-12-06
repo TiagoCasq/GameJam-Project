@@ -12,6 +12,10 @@ public class Doors : MonoBehaviour, Interaction, DoorInterface
     [SerializeField] private float OpenAngle;
     [SerializeField] private float AnimDuration;
     [SerializeField] private float RushedAnimDuration;
+    [SerializeField] private AudioSource SFXPlayer;
+    [SerializeField] private AudioClip OpenSFX;
+    [SerializeField] private AudioClip CloseSFX;
+    [SerializeField] private AudioClip LockedSFX;
 
     [Header("Locked Doors")]
     [SerializeField] private bool Locked = false;
@@ -31,6 +35,12 @@ public class Doors : MonoBehaviour, Interaction, DoorInterface
 
     IEnumerator DoorAnim()
     {
+        if (!Open)
+        {
+            Object_Text = "Close Door";
+            PlaySound(OpenSFX);
+
+        }
         float AngleIncremental = (Rushed) ? OpenAngle / RushedAnimDuration : OpenAngle /AnimDuration;
         float Step = 0;
 
@@ -48,6 +58,11 @@ public class Doors : MonoBehaviour, Interaction, DoorInterface
         }
 
         transform.rotation = Quaternion.Euler(0, GoalAngle, 0);
+        if (Open)
+        {
+            Object_Text = "Open Door";
+            PlaySound(CloseSFX);
+        }
         Open = !Open;
         Animating = false;
         tag = "Interactible";
@@ -102,6 +117,7 @@ public class Doors : MonoBehaviour, Interaction, DoorInterface
                 {
                     InteractionManager.Warn("This door is locked.");
                 }
+                SFXPlayer.PlayOneShot(LockedSFX);
                 return;
             }
         }
@@ -111,9 +127,21 @@ public class Doors : MonoBehaviour, Interaction, DoorInterface
             Animating = true;
             tag = "Untagged";
             StartCoroutine(DoorAnim());
+
         }
 
         return;
+    }
+
+    private void PlaySound(AudioClip Clip)
+    {
+
+        AudioSource localSource = Instantiate(SFXPlayer);
+        localSource.transform.position = gameObject.transform.position;
+
+        localSource.PlayOneShot(Clip);
+
+        Destroy(localSource.gameObject, Clip.length);
     }
 
     public string GetText()

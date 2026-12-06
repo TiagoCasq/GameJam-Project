@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public class Valve : MonoBehaviour, Interaction
 {
+    [SerializeField] private AudioSource SFXPlayer;
+    [SerializeField] private AudioClip ValveTurning;
 
     [SerializeField] private string Object_Text;
     [SerializeField] private float Hold_Duration = 0f;
@@ -22,13 +24,21 @@ public class Valve : MonoBehaviour, Interaction
         currentAngle = transform.eulerAngles;
     }
 
-    
+    private void PlaySound(AudioClip Clip)
+    {
+
+        AudioSource localSource = Instantiate(SFXPlayer);
+        localSource.transform.position = gameObject.transform.position;
+
+        localSource.PlayOneShot(Clip);
+
+        Destroy(localSource.gameObject, Clip.length);
+    }
+
     public void Interact()
     {
-        
-
         turned = !turned;
-
+        PlaySound(ValveTurning);
         StartCoroutine(SpinValve());
         AssociatedPuzzle.TurnValve(turned);
     }

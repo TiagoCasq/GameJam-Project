@@ -13,6 +13,11 @@ public class Double_Doors : MonoBehaviour, Interaction, DoorInterface
     [SerializeField] private Transform Right_Door;
     [SerializeField] private Transform Left_Door;
 
+    [SerializeField] private AudioSource SFXPlayer;
+    [SerializeField] private AudioClip OpenSFX;
+    [SerializeField] private AudioClip CloseSFX;
+    [SerializeField] private AudioClip LockedSFX;
+
     private bool Open = false;
     private bool Animating = false;
 
@@ -24,6 +29,11 @@ public class Double_Doors : MonoBehaviour, Interaction, DoorInterface
 
     IEnumerator DoorAnim()
     {
+        if (!Open)
+        {
+            Object_Text = "Close Door";
+            PlaySound(OpenSFX);
+        }
 
         float AngleIncremental = OpenAngle/AnimDuration;
         float Step = 0;
@@ -40,6 +50,12 @@ public class Double_Doors : MonoBehaviour, Interaction, DoorInterface
             Left_Door.rotation = (!Open) ? Quaternion.Euler(0, lCurrent_angle - Step, 0) : Quaternion.Euler(0, lCurrent_angle + Step, 0);
             //Debug.Log(Step);
             yield return new WaitForFixedUpdate();
+        }
+
+        if (Open)
+        {
+            Object_Text = "Open Door";
+            PlaySound(CloseSFX);
         }
 
         Right_Door.rotation = Quaternion.Euler(0, GoalAngle, 0);
@@ -77,6 +93,16 @@ public class Double_Doors : MonoBehaviour, Interaction, DoorInterface
         return;
     }
 
+    private void PlaySound(AudioClip Clip)
+    {
+
+        AudioSource localSource = Instantiate(SFXPlayer);
+        localSource.transform.position = gameObject.transform.position;
+
+        localSource.PlayOneShot(Clip);
+
+        Destroy(localSource.gameObject, Clip.length);
+    }
     public string GetText()
     {
         return Object_Text;

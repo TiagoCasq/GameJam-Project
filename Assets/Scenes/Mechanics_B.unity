@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 9c39a8be0a65fed4f91d5f27e079553b, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -4700,6 +4700,135 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 611950117}
   m_CullTransparentMesh: 1
+--- !u!1 &622859803
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 622859805}
+  - component: {fileID: 622859804}
+  m_Layer: 0
+  m_Name: WorldSoundEffects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &622859804
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622859803}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 2368832350898043907, guid: aeb03652e8aa3254fa74a38117273364, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &622859805
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622859803}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.88, y: 1.204, z: -2.511}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &665193196
 GameObject:
   m_ObjectHideFlags: 0
@@ -7448,6 +7577,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsUIBehaviour
   fovDisplay: {fileID: 353962800}
+  MasterVolumeDisplay: {fileID: 0}
+  SFXVolumeDisplay: {fileID: 0}
   settings: {fileID: 11400000, guid: 976690d9a2cc4324ba67630d2ba69f9a, type: 2}
   pauseUI: {fileID: 792824770}
 --- !u!114 &1030632742
@@ -8921,9 +9052,25 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
+      propertyPath: OpenSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: bfd0b792588c24d4aa9cae01c33ac0c8, type: 3}
+    - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
+      propertyPath: CloseSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 71e817e8ce79a104d928a5bac06e752e, type: 3}
+    - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
+      propertyPath: LockedSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 2f53afaa6c333b546abf3e727fb921b8, type: 3}
+    - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
       propertyPath: OpenAngle
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
+      propertyPath: SFXPlayer
+      value: 
+      objectReference: {fileID: 622859804}
     - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
       propertyPath: AnimDuration
       value: 1
@@ -9820,9 +9967,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   Camera: {fileID: 330585546}
-  NormalSpeed: 3.5
-  SprintModifier: 5
+  NormalSpeed: 12
+  SprintModifier: 2
+  Gravity: 1
   PlayerRadius: {fileID: 1291621586}
+  GroundCheck: {fileID: 1291621590}
   maxStamina: 5
   minStamina: 0.5
 --- !u!54 &1291621592
@@ -9883,15 +10032,18 @@ MonoBehaviour:
   Book: {fileID: 784531791}
   Ghost: {fileID: 1021841369}
   GemMat: {fileID: 2100000, guid: de5e29f276388594e91553394d482b20, type: 2}
+  Cam: {fileID: 330585545}
+  GhostHitParticles: {fileID: 0}
   TextTemplate: {fileID: 367453532}
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  Cam: {fileID: 330585545}
+  NotifImage: {fileID: 0}
+  NotifText: {fileID: 0}
+  NotifAnimationTime: 0.5
+  NotifLifeTime: 2
+  NotifOffset: -250
   IngameCursor: {fileID: 1822170471}
   InteractUI: {fileID: 1816925752}
   ClueSO: {fileID: 11400000, guid: 83c1a8ef549bd7f4a81bd23b56f452ec, type: 2}
-  PStats: {fileID: 11400000, guid: 6c9967a460beb7e4a8a68f63692c525b, type: 2}
-  LifeColor: []
-  RotateIncrement: 2
   Pages:
   - {fileID: 1434377743}
   - {fileID: 20150708}
@@ -9902,6 +10054,14 @@ MonoBehaviour:
   - {fileID: 1951317407}
   - {fileID: 1408403205}
   MaxPairs: 4
+  SFXPlayer: {fileID: 622859804}
+  PageTurning: {fileID: 8300000, guid: 7520ee3a9bb215e4baee4b181c22edf1, type: 3}
+  BookOpening: {fileID: 8300000, guid: a026f6e720c789b45a08a8e6f38ff0e8, type: 3}
+  BookClosing: {fileID: 8300000, guid: 04ee8e055ae3fef45b3dcc130da2c01c, type: 3}
+  LifeColor: []
+  PStats: {fileID: 11400000, guid: 6c9967a460beb7e4a8a68f63692c525b, type: 2}
+  RotateIncrement: 2
+  LockTime: 3
   Right_Animator: {fileID: 919132148615008513}
   Left_Animator: {fileID: 919132147857189326}
 --- !u!1 &1310002247
@@ -17661,6 +17821,22 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
+      propertyPath: OpenSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: bfd0b792588c24d4aa9cae01c33ac0c8, type: 3}
+    - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
+      propertyPath: CloseSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 71e817e8ce79a104d928a5bac06e752e, type: 3}
+    - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
+      propertyPath: LockedSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 2f53afaa6c333b546abf3e727fb921b8, type: 3}
+    - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
+      propertyPath: SFXPlayer
+      value: 
+      objectReference: {fileID: 622859804}
+    - target: {fileID: 2942110736860306665, guid: e55dba2e624c9f549ab3f299646cb462, type: 3}
       propertyPath: Hold_Duration
       value: 0.2
       objectReference: {fileID: 0}
@@ -19601,6 +19777,22 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1885858651336213479, guid: 6c9c01f354498a94f9caf3104076108b, type: 3}
+      propertyPath: OpenSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: bfd0b792588c24d4aa9cae01c33ac0c8, type: 3}
+    - target: {fileID: 1885858651336213479, guid: 6c9c01f354498a94f9caf3104076108b, type: 3}
+      propertyPath: CloseSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 71e817e8ce79a104d928a5bac06e752e, type: 3}
+    - target: {fileID: 1885858651336213479, guid: 6c9c01f354498a94f9caf3104076108b, type: 3}
+      propertyPath: LockedSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 2f53afaa6c333b546abf3e727fb921b8, type: 3}
+    - target: {fileID: 1885858651336213479, guid: 6c9c01f354498a94f9caf3104076108b, type: 3}
+      propertyPath: SFXPlayer
+      value: 
+      objectReference: {fileID: 622859804}
+    - target: {fileID: 1885858651336213479, guid: 6c9c01f354498a94f9caf3104076108b, type: 3}
       propertyPath: AnimDuration
       value: 0.5
       objectReference: {fileID: 0}
@@ -20521,3 +20713,4 @@ SceneRoots:
   - {fileID: 1347585397}
   - {fileID: 288331073}
   - {fileID: 1021841374}
+  - {fileID: 622859805}
