@@ -22,11 +22,6 @@ public class PauseUIBehaviour : MonoBehaviour
         pauseCanvas = gameObject.GetComponent<Canvas>();
         pauseCanvas.enabled = false;
         pauseAction = InputActions.FindActionMap("Player").FindAction("PauseGame");
-<<<<<<< HEAD
-        
-=======
-
->>>>>>> bece1f155993817920d2297a80243ec3c8b68a8e
     }
 
     private void OpenPauseUI()
