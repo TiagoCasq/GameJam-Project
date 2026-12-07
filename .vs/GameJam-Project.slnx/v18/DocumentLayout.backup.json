@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\taaca\\onedrive\\documents\\github\\gamejam-project\\assets\\scripts\\mainmenuui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\mainmenuui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\taaca\\onedrive\\documents\\github\\gamejam-project\\assets\\scripts\\pauseuibehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\pauseuibehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\MainMenuUI.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\taaca\\onedrive\\documents\\github\\gamejam-project\\assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -47,32 +51,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MainMenuUI.cs",
-              "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\MainMenuUI.cs",
-              "ToolTip": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs",
-              "RelativeToolTip": "Assets\\Scripts\\MainMenuUI.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAQwBQAAAARAAAAAAAAAA==",
+              "Title": "PauseUIBehaviour.cs",
+              "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\PauseUIBehaviour.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PauseUIBehaviour.cs",
+              "ToolTip": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\PauseUIBehaviour.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PauseUIBehaviour.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAUwD0AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T22:23:05.415Z",
+              "WhenOpened": "2026-12-07T22:27:26.057Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "GhostEventHandler.cs",
-              "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\GhostEventHandler.cs",
-              "ToolTip": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
-              "RelativeToolTip": "Assets\\Scripts\\GhostEventHandler.cs",
-              "ViewState": "AgIAALgAAAAAAAAAAADwv8YAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T15:35:28.949Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Clues.cs",
               "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\Clues.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Clues.cs",
@@ -84,7 +75,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "MainInput.cs",
               "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\MainInput.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MainInput.cs",
@@ -96,7 +87,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "EndingGameScript.cs",
               "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\EndingGameScript.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\EndingGameScript.cs",
@@ -108,7 +99,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "GhostSelectionBehaviour.cs",
               "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\GhostSelectionBehaviour.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostSelectionBehaviour.cs",
@@ -120,7 +111,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "PlayerMovement.cs",
               "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\PlayerMovement.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerMovement.cs",
@@ -132,7 +123,32 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
+              "Title": "MainMenuUI.cs",
+              "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MainMenuUI.cs",
+              "ToolTip": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\MainMenuUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MainMenuUI.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABEAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T22:27:11.862Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GhostEventHandler.cs",
+              "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GhostEventHandler.cs",
+              "ToolTip": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GhostEventHandler.cs",
+              "ViewState": "AgIAALgAAAAAAAAAAADwv8YAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T15:35:28.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "InputActionState.cs",
               "DocumentMoniker": "C:\\Users\\taaca\\OneDrive\\Documents\\GitHub\\GameJam-Project\\Library\\PackageCache\\com.unity.inputsystem@7a4e1a2a8194\\InputSystem\\Runtime\\Actions\\InputActionState.cs",
               "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.inputsystem@7a4e1a2a8194\\InputSystem\\Runtime\\Actions\\InputActionState.cs",
@@ -140,8 +156,7 @@
               "RelativeToolTip": "Library\\PackageCache\\com.unity.inputsystem@7a4e1a2a8194\\InputSystem\\Runtime\\Actions\\InputActionState.cs",
               "ViewState": "AgIAAEMCAAAAAAAAAAAmwFkCAAB7AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T22:07:03.051Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-07T22:07:03.051Z"
             }
           ]
         }

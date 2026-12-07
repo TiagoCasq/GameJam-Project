@@ -94,7 +94,7 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0.5
 --- !u!114 &4603260101521364099
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -115,7 +115,7 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 0.41
   intensity:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 2.08
   scatter:
     m_OverrideState: 1
