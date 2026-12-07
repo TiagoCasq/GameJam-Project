@@ -17,6 +17,7 @@ public class Double_Doors : MonoBehaviour, Interaction, DoorInterface
     [SerializeField] private AudioClip OpenSFX;
     [SerializeField] private AudioClip CloseSFX;
     [SerializeField] private AudioClip LockedSFX;
+    [SerializeField] private AudioClip Slam;
 
     private bool Open = false;
     private bool Animating = false;
@@ -73,6 +74,7 @@ public class Double_Doors : MonoBehaviour, Interaction, DoorInterface
         {
             if (!Animating)
             {
+                PlaySound(Slam);
                 Animating = true;
                 tag = "Untagged";
                 StartCoroutine(DoorAnim());
