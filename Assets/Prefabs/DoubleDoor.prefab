@@ -156,11 +156,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Double_Doors
   Object_Text: Double door test
-  Hold_Duration: 0
+  Hold_Duration: 0.2
   OpenAngle: 90
-  AnimDuration: 1
+  AnimDuration: 0.5
   Right_Door: {fileID: 1740632442917833604}
   Left_Door: {fileID: 6023677621989474314}
+  SFXPlayer: {fileID: 0}
+  OpenSFX: {fileID: 8300000, guid: bfd0b792588c24d4aa9cae01c33ac0c8, type: 3}
+  CloseSFX: {fileID: 8300000, guid: 71e817e8ce79a104d928a5bac06e752e, type: 3}
+  LockedSFX: {fileID: 8300000, guid: 2f53afaa6c333b546abf3e727fb921b8, type: 3}
 --- !u!65 &7796908730593490771
 BoxCollider:
   m_ObjectHideFlags: 0

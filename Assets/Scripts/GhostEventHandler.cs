@@ -9,6 +9,7 @@ public class GhostEventHandler : MonoBehaviour
     public static GhostEventHandler Instance { get; private set; }
 
     [SerializeField] private GameObject Ghost;
+    [SerializeField] private Material GhostMaterial;
     [SerializeField] private GameObject GhostHitBox;
     [SerializeField] private float GhostSpeed = 5f;
     [SerializeField] private float MaxGhostTime = 20f;
@@ -25,7 +26,6 @@ public class GhostEventHandler : MonoBehaviour
 
     private int Max_Events = 2;
     private int SinceHaunt = 0;
-    private Material GhostMaterial;
 
     private void Awake()
     {
@@ -36,7 +36,6 @@ public class GhostEventHandler : MonoBehaviour
         }
 
         GhostEventHandler.Instance = this;
-        GhostMaterial = Ghost.GetComponent<Renderer>().material;
 
         GhostCollider = Ghost.GetComponent<CapsuleCollider>();
         GhostNavMesh = Ghost.GetComponent<NavMeshAgent>();
