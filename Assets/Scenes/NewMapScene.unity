@@ -5868,7 +5868,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 286170121}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 918647891}
+        m_TargetAssemblyTypeName: PauseUIBehaviour, Assembly-CSharp
+        m_MethodName: ClosePauseUI
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Quit
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &286170121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15543,6 +15555,14 @@ MonoBehaviour:
   ActivityTypes: []
   ActivityIntervals: 
   ActivityDescriptions: []
+  AggTypes: []
+  AggColor: []
+  AggTimes: []
+  LoseTime: 3
+  AggDescription: []
+  Rooms: []
+  Ghost: {fileID: 0}
+  GhostOrb: {fileID: 0}
   MinClues: 3
   SpawnChance: 30
   Spawnable:
@@ -15552,6 +15572,7 @@ MonoBehaviour:
   BaseEventChance: 10
   EventIncrement: 5
   EventCheck: 10
+  GhostMat: {fileID: 0}
 --- !u!4 &737669600
 Transform:
   m_ObjectHideFlags: 0
@@ -19401,6 +19422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseUIBehaviour
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  MainMenu: UIScene
   settingsUI: {fileID: 1465680748}
   mainUI: {fileID: 30346606}
   interactUI: {fileID: 1205056979}
@@ -24542,6 +24564,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d276c09b4e56e844999cb836e44b0943, type: 3}
   - {fileID: 8300000, guid: c1849e0f0995e7848873969eb5cd2804, type: 3}
   Ghost: {fileID: 0}
+  GhostOrb: {fileID: 0}
   GhostMaterial: {fileID: 0}
   GhostHitBox: {fileID: 0}
   GhostSpeed: 5

@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class MainMenuUI : MonoBehaviour
 {
     [SerializeField] private Canvas settingsUI;
-    [SerializeField] private Canvas MainMenu;
+    [SerializeField] private string PlayableScene;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -15,14 +15,10 @@ public class MainMenuUI : MonoBehaviour
 
     public void StartBtn()
     {
-        SceneManager.LoadScene("UIScene");
+        SceneManager.LoadScene(PlayableScene);
     }
 
-    public void Settingsbtn()
-    {
-
-    }
-   public void QuitBtn()
+    public void QuitBtn()
     {
         Application.Quit();
     }

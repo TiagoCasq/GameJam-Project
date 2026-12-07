@@ -6,11 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/MainMenuScene.unity
-    guid: 9b6fe5f9dbc3d8e4fa6a57f6f78e0142
+    path: Assets/Scenes/UIScene.unity
+    guid: b19e2ab90ae3d994086b0bf45c0ca027
   - enabled: 1
-    path: Assets/Scenes/Mechanics_B.unity
-    guid: 75ec2febf40d08c45a32c18d57ff85d9
+    path: Assets/Scenes/NewMapScene.unity
+    guid: 45b687a0542ada9468c0bc13d61d49c3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
