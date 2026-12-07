@@ -159,4 +159,4 @@ MonoBehaviour:
     m_Value: 0.913
   clamp:
     m_OverrideState: 1
-    m_Value: 0.05
+    m_Value: 0

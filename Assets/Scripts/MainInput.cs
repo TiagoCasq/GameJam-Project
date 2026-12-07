@@ -61,6 +61,7 @@ public class MainInput : MonoBehaviour
     private InputAction SecondaryAction;
     private InputAction InspectAction;
 
+    private bool Busy = false;
     private bool Book_Equipped = false;
     private int Current_Clues = 0;
     private int Current_Page = 1;
@@ -83,7 +84,7 @@ public class MainInput : MonoBehaviour
         while (TimeElapsed < LockTime)
         {
             Vector3 GhostPos = new Vector3(Ghost.transform.position.x, transform.position.y, Ghost.transform.position.z);
-            transform.LookAt(GhostPos, transform.up);
+            Cam.transform.LookAt(Ghost.transform.position);
 
             TimeElapsed += Time.fixedDeltaTime;
 
@@ -104,6 +105,15 @@ public class MainInput : MonoBehaviour
         ParticleClone.Play();
     }
 
+    public void OpenBook()
+    {
+        Book.SetActive(true);
+    }
+
+    public void EndAnimation()
+    {
+        Busy = false;
+    }
     private void Awake()
     {
         if (MainInput.InputHandler != null)
@@ -162,6 +172,11 @@ public class MainInput : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Busy)
+        {
+            return;
+        }
+
         if (Book_Trigger.WasPressedThisFrame())
         {
 
@@ -169,7 +184,6 @@ public class MainInput : MonoBehaviour
             Cursor.visible = true;
             Cam.GetComponent<PlayerCameraControl>().enabled = false;
             IngameCursor.SetActive(false);
-            Book.SetActive(!Book_Equipped);
             Book_Equipped = !Book_Equipped;
             Right_Animator.SetBool("Open", Book_Equipped);
             InteractUI.enabled = false;
@@ -182,10 +196,14 @@ public class MainInput : MonoBehaviour
                 Cursor.visible = false;
                 IngameCursor.SetActive(true);
                 Right_Animator.SetTrigger("Close");
+                Book.SetActive(false);
             } else
             {
                 Right_Animator.SetTrigger("OpenBook");
                 Left_Animator.SetTrigger("OpenBook");
+
+                Busy = true;
+
                 PlaySound(BookOpening);
             }
 
@@ -203,6 +221,9 @@ public class MainInput : MonoBehaviour
                     CyclePages(false);
 
                     Current_Pair++;
+
+                    Busy = true;
+
                     Right_Animator.SetTrigger("Flip_Right");
                     Left_Animator.SetTrigger("Flip_Right");
 
@@ -218,6 +239,9 @@ public class MainInput : MonoBehaviour
                     CyclePages(false);
 
                     Current_Pair--;
+
+                    Busy = true;
+
                     Right_Animator.SetTrigger("Flip");
                     Left_Animator.SetTrigger("Flip");
 
@@ -229,6 +253,9 @@ public class MainInput : MonoBehaviour
         if (InspectAction.WasPressedThisFrame())
         {
             Debug.Log("Inspect");
+
+            Busy = true;
+
             Left_Animator.SetTrigger("Show");
         }
     }
