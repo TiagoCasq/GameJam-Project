@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class PauseUIBehaviour : MonoBehaviour
 {
     [SerializeField] private InputActionAsset InputActions;
+    [SerializeField] private string MainMenu;
     [SerializeField] private Canvas settingsUI;
     [SerializeField] private Canvas mainUI;
     [SerializeField] private Canvas interactUI;
@@ -61,7 +62,7 @@ public class PauseUIBehaviour : MonoBehaviour
         }
         else if (btnType == "Quit")
         {
-            SceneManager.LoadScene(0);
+            SceneManager.LoadScene(MainMenu);
         }
 
 
