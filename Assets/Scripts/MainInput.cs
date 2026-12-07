@@ -30,6 +30,12 @@ public class MainInput : MonoBehaviour
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
 
+    [Header("Sounds")]
+    [SerializeField] private AudioSource SFXPlayer;
+    [SerializeField] private AudioClip PageTurning;
+    [SerializeField] private AudioClip BookOpening;
+    [SerializeField] private AudioClip BookClosing;
+
     [Header("Hit System")]
     [ColorUsage(true, true)]
     [SerializeField] private List<Color> LifeColor;
@@ -133,11 +139,22 @@ public class MainInput : MonoBehaviour
         Pages[Current_Pair * 2 - 2].SetActive(truefalse);
     }
 
+    private void PlaySound(AudioClip Clip)
+    {
+        AudioSource localSource = Instantiate(SFXPlayer);
+        localSource.transform.position = gameObject.transform.position;
+
+        localSource.PlayOneShot(Clip);
+
+        Destroy(localSource.gameObject, Clip.length);
+    }
+
     // Update is called once per frame
     void Update()
     {
         if (Book_Trigger.WasPressedThisFrame())
         {
+
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             Cam.GetComponent<PlayerCameraControl>().enabled = false;
@@ -148,12 +165,16 @@ public class MainInput : MonoBehaviour
             InteractUI.enabled = false;
             if (!Book_Equipped)
             {
+                PlaySound(BookClosing);
                 InteractUI.enabled = true;
                 Cam.GetComponent<PlayerCameraControl>().enabled = true;
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
                 IngameCursor.SetActive(true);
                 Right_Animator.SetTrigger("Close");
+            } else
+            {
+                PlaySound(BookOpening);
             }
 
         }
@@ -163,8 +184,10 @@ public class MainInput : MonoBehaviour
             
             if (MainAction.WasPressedThisFrame())
             {
+                
                 if (Current_Pair < MaxPairs)
                 {
+                    PlaySound(PageTurning);
                     CyclePages(false);
 
                     Current_Pair++;
@@ -176,8 +199,10 @@ public class MainInput : MonoBehaviour
             }
             else if (SecondaryAction.WasPressedThisFrame())
             {
+                
                 if (Current_Pair > 1)
                 {
+                    PlaySound(PageTurning);
                     CyclePages(false);
 
                     Current_Pair--;

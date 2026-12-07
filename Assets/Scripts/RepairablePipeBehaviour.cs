@@ -4,6 +4,9 @@ using UnityEngine;
 public class RepairablePipeBehaviour : MonoBehaviour, Interaction
 {
 
+    [SerializeField] private AudioSource SFXPlayer;
+    [SerializeField] private AudioClip Repaired;
+
     [SerializeField] private string Object_Text;
     [SerializeField] private float Hold_Duration;
     [SerializeField] private Inventory PlayerInventory;
@@ -25,7 +28,7 @@ public class RepairablePipeBehaviour : MonoBehaviour, Interaction
         if(inventory.Contains<string>("Repair Kit"))
         {
 
-            
+            PuzzleUi.enabled = true;
             PuzzleScript.enabled = true;
             PuzzleScript.GetPipeBehaviour(this);
             tag = "Untagged";
@@ -43,16 +46,29 @@ public class RepairablePipeBehaviour : MonoBehaviour, Interaction
         if(puzzleDone == false)
         {
             tag = "Interactible";
-            // Damage Player if has more than 2 lives
+            
         } else
         {
+            PlaySound(Repaired);
             string[] inventory = PlayerInventory.GetInventory();
             Object_Rederer.material = Toggled_Material;
             PlayerInventory.RemoveItem(System.Array.IndexOf(inventory, "Repair Kit"));
             AssociatedPuzzle.FixPipe();
         }
+        PuzzleUi.GetComponent<Canvas>().enabled = false;
         PuzzleScript.enabled = false;
         
+    }
+
+    private void PlaySound(AudioClip Clip)
+    {
+
+        AudioSource localSource = Instantiate(SFXPlayer);
+        localSource.transform.position = gameObject.transform.position;
+
+        localSource.PlayOneShot(Clip);
+
+        Destroy(localSource.gameObject, Clip.length);
     }
 
     public string GetText()
