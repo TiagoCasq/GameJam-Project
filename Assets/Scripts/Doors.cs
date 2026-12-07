@@ -16,6 +16,7 @@ public class Doors : MonoBehaviour, Interaction, DoorInterface
     [SerializeField] private AudioClip OpenSFX;
     [SerializeField] private AudioClip CloseSFX;
     [SerializeField] private AudioClip LockedSFX;
+    [SerializeField] private AudioClip Slam;
 
     [Header("Locked Doors")]
     [SerializeField] private bool Locked = false;
@@ -81,6 +82,7 @@ public class Doors : MonoBehaviour, Interaction, DoorInterface
         {
             if (!Animating)
             {
+                PlaySound(Slam);
                 Animating = true;
                 tag = "Untagged";
                 Rushed = true;
