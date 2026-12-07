@@ -20,12 +20,15 @@ public class EnemyControler : MonoBehaviour
     [SerializeField] private float stopAtDistance = 0.5f;
     [SerializeField] private float detectionRange = 5f;
     [SerializeField] private float viewAngle = 90f;
-    [SerializeField] private float losePlayerTimer = 3f;
+    private float losePlayerTimer;
 
     [SerializeField] private float ShutDoorMaxChance = 1000f;
     [SerializeField] private float ShutDoorChance = 5f;
 
     private float CurrentChance;
+
+    private GhostEventHandler GEHandler;
+    private GhostHandler MainHandler;
 
     private NavMeshAgent _agent;
     private Animator _animator;
@@ -35,8 +38,6 @@ public class EnemyControler : MonoBehaviour
     private bool _isWaiting;
     private float _timeSinceLostPlayer;
 
-    private GhostEventHandler GEHandler;
-
     private void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
@@ -44,8 +45,12 @@ public class EnemyControler : MonoBehaviour
     }
     private void Start()
     {
-        GotoTheNextPoint();
         GEHandler = GhostEventHandler.Instance;
+        MainHandler = GhostHandler.Instance;
+
+        losePlayerTimer = MainHandler.GetLoseTime();
+
+        GotoTheNextPoint();
     }
 
     void FixedUpdate()

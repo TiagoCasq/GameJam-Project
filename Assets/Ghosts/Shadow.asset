@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Shadow
   m_EditorClassIdentifier: Assembly-CSharp::GhostSO
   Attributes:
-  - Cold
+  - Frozen
   - Relentless
   - Mild
   - x

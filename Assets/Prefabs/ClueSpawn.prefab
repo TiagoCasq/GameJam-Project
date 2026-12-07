@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClueSpawner
   Presets:
   - Burn Marks
-  - Water
+  - Frozen
   - Symbols
   Assets:
   - {fileID: 11400000, guid: b6c0454a0ce6a144d91d9af4120cb246, type: 2}

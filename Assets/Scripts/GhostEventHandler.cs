@@ -15,6 +15,7 @@ public class GhostEventHandler : MonoBehaviour
 
     [Header("Ghost Stuff")]
     [SerializeField] private GameObject Ghost;
+    [SerializeField] private GameObject GhostOrb;
     [SerializeField] private Material GhostMaterial;
     [SerializeField] private GameObject GhostHitBox;
     [SerializeField] private float GhostSpeed = 5f;
@@ -26,6 +27,7 @@ public class GhostEventHandler : MonoBehaviour
     private NavMeshAgent GhostNavMesh;
 
     private bool AbortHaunt = false;
+    private bool HasAttachment = false;
 
     private GhostHandler GHInstance;
     private PlayerRadius PRadius;
@@ -79,6 +81,13 @@ public class GhostEventHandler : MonoBehaviour
         }
 
         GhostMaterial.SetFloat("_Offset", 2);
+
+        if (HasAttachment)
+        {
+            GhostOrb.transform.position = GHInstance.GetCurrentRoom().transform.position;
+            GhostOrb.SetActive(true);
+        }
+
         Ghost.SetActive(false);
         GHInstance.EndEvent();
     }
@@ -105,6 +114,14 @@ public class GhostEventHandler : MonoBehaviour
     }
     private void SpawnGhost()
     {
+        if (HasAttachment)
+        {
+            Ghost.transform.position = GhostOrb.transform.position;
+            GhostOrb.SetActive(false);
+        }
+
+        GHInstance.OnHauntStart();
+
         SinceHaunt = 0;
 
         GhostNavMesh.speed = 0f;
@@ -205,5 +222,6 @@ public class GhostEventHandler : MonoBehaviour
     {
         GHInstance = GhostHandler.Instance;
         PRadius = PlayerRadius.Instance;
+        HasAttachment = GHInstance.GetAttachment();
     }
 }

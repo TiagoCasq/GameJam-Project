@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\PauseUIBehaviour.cs" />
+    <Compile Include="Assets\Scripts\IList.cs" />
     <Compile Include="Assets\Scripts\MediumTable.cs" />
     <Compile Include="Assets\Scripts\PlayerSurvivalSense.cs" />
     <Compile Include="Assets\Scripts\ToggleAble.cs" />
@@ -92,7 +93,9 @@
     <Compile Include="Assets\Scripts\Settings.cs" />
     <Compile Include="Assets\Scripts\GhostEventHandler.cs" />
     <Compile Include="Assets\Scripts\ValvePuzzleTargetBehaviour.cs" />
+    <Compile Include="Assets\Scripts\RoomHandler.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\Scripts\OrbController.cs" />
     <Compile Include="Assets\Scripts\PlayerInteract.cs" />
     <Compile Include="Assets\Scripts\MainInput.cs" />
     <Compile Include="Assets\Scripts\Valve.cs" />

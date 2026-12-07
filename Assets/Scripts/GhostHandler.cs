@@ -4,19 +4,39 @@ using System.Collections;
 using System.Linq;
 using Unity.Collections;
 using UnityEngine;
+using UnityEngine.AI;
+using Unity.VisualScripting;
 
 public class GhostHandler : MonoBehaviour
 {
-    private Dictionary<string, string[]> GhostTypes = new Dictionary<string, string[]>();
+    private Dictionary<string, string[]> GhostTypes = new();
 
     [Header("Ghost Types")]
     [SerializeField] private List<string> GhostNames;
     [SerializeField] private List<GhostSO> GhostAttributes;
 
     [Header("Activity Types")]
-    [SerializeField] private List<string> ActivityTypes = new List<string>();
-    [SerializeField] private List<int> ActivityIntervals = new List<int>();
-    [SerializeField] private List<string> ActivityDescriptions = new List<string>();
+    [SerializeField] private List<string> ActivityTypes = new();
+    [SerializeField] private List<int> ActivityIntervals = new();
+    [SerializeField] private List<string> ActivityDescriptions = new();
+
+    [Header("Aggressiveness Types")]
+    [SerializeField] private List<string> AggTypes = new();
+    [ColorUsage(true, true)]
+    [SerializeField] private List<Color> AggColor;
+    [SerializeField] private List<float> AggTimes;
+    [SerializeField] private float LoseTime = 3f;
+    [SerializeField] private List<string> AggDescription;
+
+    [Header("Attachment Types")]
+    private bool HasAttachment = false;
+    private bool Attached = false;
+    [SerializeField] private List<GameObject> Rooms = new();
+
+    [Header("Ghost Data")]
+    [SerializeField] private GameObject Ghost;
+    [SerializeField] private GameObject GhostOrb;
+    private NavMeshAgent OrbAgent;
 
     [Header("Other")]
     [SerializeField] private int MinClues = 3;
@@ -25,14 +45,16 @@ public class GhostHandler : MonoBehaviour
     [SerializeField] private float BaseEventChance = 10f;
     [SerializeField] private float EventIncrement = 5f;
     [SerializeField] private float EventCheck = 10f;
+    [SerializeField] private Material GhostMat;
 
     private GhostEventHandler EventHandler;
     private MainInput PlrInput;
 
-    private List<GhostClueSpawn> AvailableSpawns = new List<GhostClueSpawn>();
-    private Dictionary<string, int> Spawnable_Stats = new Dictionary<string, int>();
+    private List<GhostClueSpawn> AvailableSpawns = new();
+    private Dictionary<string, int> Spawnable_Stats = new();
 
     private string CustomActivity = "null";
+    private string CustomAgg = "null";
     private int EventCount = 0;
     private int SpawnedClues = 0;
     private string[] Ghost_Names;
@@ -41,10 +63,43 @@ public class GhostHandler : MonoBehaviour
     private float TimeSinceEvent = 0;
     private float CurrentEventChance;
 
+    private GameObject CurrentRoom = null;
+
     private bool HeatReaction = false;
     private bool ColdReaction = false;
 
+    private List<Transform> WalkablePositions = new();
+
     public static GhostHandler Instance { get; private set; }
+
+    public float GetLoseTime()
+    {
+        return LoseTime;
+    }
+
+    public void OnHauntStart()
+    {
+        if (CustomAgg != null && AggTypes.Contains(CustomAgg))
+        {
+            PlrInput.WriteClue(CustomAgg, AggDescription[AggTypes.IndexOf(CustomAgg)], false, 1);
+            CustomAgg = "null";
+        }
+    }
+
+    public List<Transform> GetPositions()
+    {
+        return WalkablePositions;
+    }
+
+    public bool GetAttachment()
+    {
+        return HasAttachment;
+    }
+
+    public GameObject GetCurrentRoom()
+    {
+        return CurrentRoom;
+    }
 
     public List<string> GetAllGhosts()
     {
@@ -109,6 +164,8 @@ public class GhostHandler : MonoBehaviour
 
         int NameIndex = 0;
 
+        OrbAgent = GhostOrb.GetComponent<NavMeshAgent>();
+
         foreach(var item in GhostNames)
         {
             //Debug.Log(NameIndex);
@@ -142,6 +199,17 @@ public class GhostHandler : MonoBehaviour
                 CustomActivity = item;
                 EventCheck = ActivityIntervals[ActivityTypes.IndexOf(item)];
             }
+            else if (AggTypes.Contains(item))
+            {
+                int AggIndex = AggTypes.IndexOf(item);
+
+                var GoalColor = AggColor[AggIndex];
+
+                GhostMat.SetColor("_Fresnel_Color", GoalColor);
+                LoseTime = AggTimes[AggIndex];
+                CustomAgg = item;
+
+            }
             else if (item == "Heat")
             {
                 HeatReaction = true;
@@ -149,6 +217,37 @@ public class GhostHandler : MonoBehaviour
             else if (item == "Cold")
             {
                 ColdReaction = true;
+            }
+            else if (item == "Attached")
+            {
+
+                int chance = (Random.Range(1, Rooms.Count)) - 1;
+
+                Debug.Log(chance);
+                Debug.Log(Rooms[chance]);
+
+                IList RoomPositions = Rooms[chance].GetComponent<IList>();
+
+                if (RoomPositions == null)
+                {
+                    continue;
+                }
+
+                Debug.Log("Has IList");
+
+                WalkablePositions = RoomPositions.GetGOs();
+                GhostOrb.transform.position = Rooms[chance].GetComponent<Transform>().position;
+
+                HasAttachment = true;
+                Attached = true;
+
+                CurrentRoom = Rooms[chance];
+
+                OrbAgent.agentTypeID = NavMesh.GetSettingsByIndex(chance + 1).agentTypeID;
+            }
+            else if (item == "Roams")
+            {
+                HasAttachment = true;
             }
         }
         Debug.Log(Current_Ghost);
@@ -179,36 +278,39 @@ public class GhostHandler : MonoBehaviour
         //Debug.Log(Pool);
         //Debug.Log(AvailableSpawns);
 
-        for (int i = 0; i < AvailableSpawns.Count; i++)
+        if (AvailableSpawns.Count > 0)
         {
-            string ToSpawn = Pool[Random.Range(0, Pool.Count)];
-
-            if (AvailableSpawns.Count - i <= MinClues && SpawnedClues < MinClues)
+            for (int i = 0; i < AvailableSpawns.Count; i++)
             {
-                foreach (var item in Spawnable_Stats)
+                string ToSpawn = Pool[Random.Range(0, Pool.Count)];
+
+                if (AvailableSpawns.Count - i <= MinClues && SpawnedClues < MinClues)
                 {
-                    if (item.Value == 0)
+                    foreach (var item in Spawnable_Stats)
                     {
-                        ToSpawn = item.Key;
-                        break;
+                        if (item.Value == 0)
+                        {
+                            ToSpawn = item.Key;
+                            break;
+                        }
                     }
+
+                    AvailableSpawns[i].Spawn(ToSpawn);
+                    Spawnable_Stats[ToSpawn] += 1;
+                    SpawnedClues++;
+                    continue;
                 }
 
-                AvailableSpawns[i].Spawn(ToSpawn);
-                Spawnable_Stats[ToSpawn] += 1;
-                SpawnedClues++;
-                continue;
-            }
+                int Chance = Random.Range(0, 100);
 
-            int Chance = Random.Range(0, 100);
-
-            if (Chance <= SpawnChance)
-            {
-                AvailableSpawns[i].Spawn(ToSpawn);
-                Spawnable_Stats[ToSpawn] += 1;
-                SpawnedClues++;
+                if (Chance <= SpawnChance)
+                {
+                    AvailableSpawns[i].Spawn(ToSpawn);
+                    Spawnable_Stats[ToSpawn] += 1;
+                    SpawnedClues++;
+                }
+                yield return new WaitForEndOfFrame();
             }
-            yield return new WaitForEndOfFrame();
         }
     } 
 
@@ -219,6 +321,11 @@ public class GhostHandler : MonoBehaviour
         CurrentEventChance = BaseEventChance;
         EventHandler = GhostEventHandler.Instance;
         PlrInput = MainInput.InputHandler;
+
+        if (Attached)
+        {
+            GhostOrb.SetActive(true);
+        }
     }
     // Update is called once per frame
     void FixedUpdate()
