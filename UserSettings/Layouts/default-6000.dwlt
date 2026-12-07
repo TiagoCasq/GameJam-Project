@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1920
     height: 989
   m_ShowMode: 4
-  m_Title: Hierarchy
+  m_Title: Inspector
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -932,56 +932,14 @@ MonoBehaviour:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs:
-      - m_Data: 133136
+      - m_Data: -53546
       m_LastClickedID:
-        m_Data: 133136
+        m_Data: -53546
       m_ExpandedIDs:
-      - m_Data: -140296
-      - m_Data: -131902
-      - m_Data: -131452
-      - m_Data: -130598
-      - m_Data: -90284
-      - m_Data: -90282
-      - m_Data: -90274
-      - m_Data: -89836
-      - m_Data: -89382
-      - m_Data: -82088
-      - m_Data: -81800
-      - m_Data: -81300
-      - m_Data: -79586
-      - m_Data: -79152
-      - m_Data: -72358
-      - m_Data: -72190
-      - m_Data: -68742
-      - m_Data: -68726
-      - m_Data: -68604
-      - m_Data: -67200
-      - m_Data: -64560
-      - m_Data: -63136
-      - m_Data: -62710
-      - m_Data: -62444
-      - m_Data: -60892
-      - m_Data: -60462
-      - m_Data: -60288
-      - m_Data: -59824
-      - m_Data: -58704
-      - m_Data: -58522
-      - m_Data: -56710
-      - m_Data: -56226
-      - m_Data: -54660
-      - m_Data: -54160
-      - m_Data: -53786
-      - m_Data: -53220
-      - m_Data: -51728
-      - m_Data: 83790
-      - m_Data: 86646
-      - m_Data: 87196
-      - m_Data: 93164
-      - m_Data: 93502
-      - m_Data: 93852
-      - m_Data: 130850
-      - m_Data: 130868
-      - m_Data: 132754
+      - m_Data: -53546
+      - m_Data: -53544
+      - m_Data: -52880
+      - m_Data: -51730
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1568,7 +1526,7 @@ MonoBehaviour:
   m_Rotation:
     m_Target: {x: 0.08716833, y: 0.037472043, z: -0.0031559267, w: 0.9957496}
     speed: 2
-    m_Value: {x: 0.087145254, y: 0.037462123, z: -0.0031550913, w: 0.995486}
+    m_Value: {x: -0.08716833, y: -0.037472047, z: 0.0031559267, w: -0.9957496}
   m_Size:
     m_Target: 12.156522
     speed: 2
@@ -1758,7 +1716,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scenes
+    - Assets/UI/MainUI
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1768,22 +1726,22 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Scenes
+  - Assets/UI/MainUI
   m_LastFoldersGridSize: -1
   m_LastProjectPath: C:\Users\rodri\OneDrive\Imagens\Documentos\GitHub\GameJam-Project
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 120}
+    scrollPos: {x: 0, y: 188}
     m_SelectedIDs:
-    - m_Data: 65720
+    - m_Data: 66414
     m_LastClickedID:
-      m_Data: 65720
+      m_Data: 66414
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 65700
-    - m_Data: 65736
+    - m_Data: 65704
+    - m_Data: 65740
     - m_Data: 1000000000
     - m_Data: 2147483647
     m_RenameOverlay:
@@ -1844,8 +1802,8 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_Data: 133136
-    m_LastClickedInstanceID: 133136
+    - m_Data: -53546
+    m_LastClickedInstanceID: -53546
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 47544
