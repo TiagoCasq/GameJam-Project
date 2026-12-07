@@ -58,6 +58,7 @@ public class MainInput : MonoBehaviour
     private InputAction Book_Trigger;
     private InputAction MainAction;
     private InputAction SecondaryAction;
+    private InputAction InspectAction;
 
     private bool Book_Equipped = false;
     private int Current_Clues = 0;
@@ -111,6 +112,7 @@ public class MainInput : MonoBehaviour
 
         MainAction = InputActions.FindAction("MainAction");
         SecondaryAction = InputActions.FindAction("SecondaryAction");
+        InspectAction = InputActions.FindAction("Inspect");
 
         RB = GetComponent<Rigidbody>();
         Ghost_RB = Ghost.GetComponent<Rigidbody>();
@@ -175,6 +177,8 @@ public class MainInput : MonoBehaviour
                 Right_Animator.SetTrigger("Close");
             } else
             {
+                Right_Animator.SetTrigger("OpenBook");
+                Left_Animator.SetTrigger("OpenBook");
                 PlaySound(BookOpening);
             }
 
@@ -192,8 +196,8 @@ public class MainInput : MonoBehaviour
                     CyclePages(false);
 
                     Current_Pair++;
-                    Right_Animator.SetTrigger("Flip");
-                    Left_Animator.SetTrigger("Flip");
+                    Right_Animator.SetTrigger("Flip_Right");
+                    Left_Animator.SetTrigger("Flip_Right");
 
                     CyclePages(true);
                 }
@@ -213,6 +217,12 @@ public class MainInput : MonoBehaviour
                     CyclePages(true);
                 }
             }
+        }
+
+        if (InspectAction.WasPressedThisFrame())
+        {
+            Debug.Log("Inspect");
+            Left_Animator.SetTrigger("Show");
         }
     }
 

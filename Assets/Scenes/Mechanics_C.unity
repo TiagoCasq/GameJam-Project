@@ -2845,6 +2845,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 878377206}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &944017564 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4469013409884842796, guid: e03805ff77130d744acc21a82564609f, type: 3}
+  m_PrefabInstance: {fileID: 9014020802891335309}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1021841369
 GameObject:
   m_ObjectHideFlags: 0
@@ -4631,6 +4636,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0566e1ea3b27be41b8f060cbc9e685f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostEventHandler
+  PlayerObject: {fileID: 944017564}
+  SFXPlayer: {fileID: 1776315673}
+  WhisperSFXs:
+  - {fileID: 8300000, guid: d276c09b4e56e844999cb836e44b0943, type: 3}
+  - {fileID: 8300000, guid: c1849e0f0995e7848873969eb5cd2804, type: 3}
+  - {fileID: 8300000, guid: 84e793192342f664e99af0f72c4c98f9, type: 3}
   Ghost: {fileID: 1021841369}
   GhostMaterial: {fileID: 2100000, guid: 9e23b7d34fd84c148a9fd2dd6cb848b9, type: 2}
   GhostHitBox: {fileID: 1784113257}
@@ -7306,6 +7317,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1021841369}
     - target: {fileID: 2519190265869279542, guid: e03805ff77130d744acc21a82564609f, type: 3}
+      propertyPath: PopUpSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 1060882bcec97684d920d419cae43590, type: 3}
+    - target: {fileID: 2519190265869279542, guid: e03805ff77130d744acc21a82564609f, type: 3}
       propertyPath: NotifText
       value: 
       objectReference: {fileID: 1820231675}
@@ -7328,7 +7343,7 @@ PrefabInstance:
     - target: {fileID: 2519190265869279542, guid: e03805ff77130d744acc21a82564609f, type: 3}
       propertyPath: BookOpening
       value: 
-      objectReference: {fileID: 8300000, guid: a026f6e720c789b45a08a8e6f38ff0e8, type: 3}
+      objectReference: {fileID: 8300000, guid: 8a087c4f26ac7aa46a2152c06f66a5e9, type: 3}
     - target: {fileID: 2519190265869279542, guid: e03805ff77130d744acc21a82564609f, type: 3}
       propertyPath: PageTurning
       value: 
@@ -7624,6 +7639,14 @@ PrefabInstance:
     - target: {fileID: 5813536743069239378, guid: e03805ff77130d744acc21a82564609f, type: 3}
       propertyPath: m_Layer
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5830270937837734216, guid: e03805ff77130d744acc21a82564609f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.035
+      objectReference: {fileID: 0}
+    - target: {fileID: 5830270937837734216, guid: e03805ff77130d744acc21a82564609f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.537
       objectReference: {fileID: 0}
     - target: {fileID: 5830861860304050335, guid: e03805ff77130d744acc21a82564609f, type: 3}
       propertyPath: m_Layer

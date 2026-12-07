@@ -136,6 +136,28 @@ public class GhostEventHandler : MonoBehaviour
         GHInstance.EndEvent();
     }
 
+<<<<<<< Updated upstream
+=======
+    private void PlayerSoundEvent(AudioClip Clip)
+    {
+        AudioSource localSource = Instantiate(SFXPlayer);
+        localSource.transform.position = PlayerObject.transform.position;
+        localSource.gameObject.transform.SetParent(PlayerObject.transform);
+
+        localSource.PlayOneShot(Clip);
+
+        Destroy(localSource.gameObject, Clip.length);
+
+        GHInstance.EndEvent();
+    }
+
+    private void LightFlickerEvent()
+    {
+        // Need lights.
+        GHInstance.EndEvent();
+    }
+
+>>>>>>> Stashed changes
     public void EndHaunt()
     {
         Debug.Log("End early");
