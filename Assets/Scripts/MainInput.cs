@@ -23,7 +23,7 @@ public class MainInput : MonoBehaviour
     [SerializeField] private TextMeshProUGUI NotifText;
     [SerializeField] private float NotifAnimationTime = .5f;
     [SerializeField] private float NotifLifeTime = 2f;
-    [SerializeField] private float NotifOffset = -250;
+    [SerializeField] private float NotifOffset = -120;
     [SerializeField] private GameObject IngameCursor;
     [SerializeField] private Canvas InteractUI;
     [SerializeField] private Clues ClueSO;
@@ -36,6 +36,7 @@ public class MainInput : MonoBehaviour
     [SerializeField] private AudioClip PageTurning;
     [SerializeField] private AudioClip BookOpening;
     [SerializeField] private AudioClip BookClosing;
+    [SerializeField] private AudioClip PopUpSFX;
 
     [Header("Hit System")]
     [ColorUsage(true, true)]
@@ -64,6 +65,11 @@ public class MainInput : MonoBehaviour
     private int Current_Clues = 0;
     private int Current_Page = 1;
     private int Current_Pair = 1;
+
+    private List<string> ClueQueue = new List<string>();
+    private bool WaitRunning = false;
+    private bool PopUpDisplayed = false;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -146,6 +152,7 @@ public class MainInput : MonoBehaviour
     {
         AudioSource localSource = Instantiate(SFXPlayer);
         localSource.transform.position = gameObject.transform.position;
+        localSource.gameObject.transform.SetParent(transform);
 
         localSource.PlayOneShot(Clip);
 
@@ -226,44 +233,89 @@ public class MainInput : MonoBehaviour
         }
     }
 
+    
+
+    IEnumerator WaitForEnd()
+    {
+        WaitRunning = true;
+        while (PopUpDisplayed == true)
+        {
+            yield return new WaitForEndOfFrame();
+        }
+
+        if (ClueQueue.Count > 0)
+        {
+            StartCoroutine(PopClue(ClueQueue[0]));
+            ClueQueue.RemoveAt(0);
+            StartCoroutine(WaitForEnd());
+        } else
+        {
+            WaitRunning = false;
+        }
+
+    }
+
+
     IEnumerator PopClue(string ClueName)
     {
-        NotifText.text = ClueName;
-
-        float Height = NotifImage.rectTransform.rect.height;
-        NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, -Height);
-
-        float Increment = 0;
-        float ChangePace = ((Height * 1.5f) / (60 * NotifAnimationTime)) * 50f;
-
-        while (Increment < Height * 1.5f)
+        if (!PopUpDisplayed)
         {
-            Increment += ChangePace * Time.deltaTime;
-            NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, -Height + Increment);
+            PopUpDisplayed = true;
+            PlaySound(PopUpSFX);
+            NotifText.text = ClueName;
 
-            yield return new WaitForEndOfFrame();
-        }
+            float Height = NotifImage.rectTransform.rect.height;
+            NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, -Height);
 
-        NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, Height / 2);
+            float Increment = 0;
+            float ChangePace = ((Height * 1.5f) / (60 * NotifAnimationTime)) * 50f;
 
-        float TimeElapsed = 0;
+            while (Increment < Height * 1.5f)
+            {
+                Increment += ChangePace * Time.deltaTime;
+                NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, -Height + Increment);
 
-        while (TimeElapsed < NotifLifeTime)
+                yield return new WaitForEndOfFrame();
+            }
+
+            NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, Height / 2);
+
+            float TimeElapsed = 0;
+
+            while (TimeElapsed < NotifLifeTime)
+            {
+                TimeElapsed += Time.deltaTime;
+
+                yield return new WaitForEndOfFrame();
+            }
+
+            Increment = 0;
+
+            while (Increment < Height * 1.5f)
+            {
+                Increment += ChangePace * Time.deltaTime;
+                NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, Height / 2 - Increment);
+
+                yield return new WaitForEndOfFrame();
+            }
+
+            if (ClueName.Contains(ClueName))
+            {
+                ClueQueue.Remove(ClueName);
+            }
+            
+            PopUpDisplayed = false;
+
+        } 
+        else
         {
-            TimeElapsed += Time.deltaTime;
-
-            yield return new WaitForEndOfFrame();
+            ClueQueue.Add(ClueName);
+            if (!WaitRunning)
+            {
+                StartCoroutine(WaitForEnd());
+            }
         }
-
-        Increment = 0;
-
-        while (Increment < Height * 1.5f)
-        {
-            Increment += ChangePace * Time.deltaTime;
-            NotifImage.rectTransform.anchoredPosition = new Vector2(NotifOffset, Height / 2 - Increment);
-
-            yield return new WaitForEndOfFrame();
-        }
+        
     }
 
     //Book Visuals
@@ -304,6 +356,6 @@ public class MainInput : MonoBehaviour
             BodyClueSO.AddClue(NewClue, NewDescription);
         }
 
-            StartCoroutine(PopClue(NewClue));
+        StartCoroutine(PopClue(NewClue));
     }
 }

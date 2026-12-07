@@ -8,6 +8,12 @@ public class GhostEventHandler : MonoBehaviour
 {
     public static GhostEventHandler Instance { get; private set; }
 
+    [Header("Sounds")]
+    [SerializeField] private GameObject PlayerObject;
+    [SerializeField] private AudioSource SFXPlayer;
+    [SerializeField] private AudioClip[] WhisperSFXs;
+
+    [Header("Ghost Stuff")]
     [SerializeField] private GameObject Ghost;
     [SerializeField] private Material GhostMaterial;
     [SerializeField] private GameObject GhostHitBox;
@@ -24,7 +30,7 @@ public class GhostEventHandler : MonoBehaviour
     private GhostHandler GHInstance;
     private PlayerRadius PRadius;
 
-    private int Max_Events = 2;
+    private int Max_Events = 4;
     private int SinceHaunt = 0;
 
     private void Awake()
@@ -136,8 +142,6 @@ public class GhostEventHandler : MonoBehaviour
         GHInstance.EndEvent();
     }
 
-<<<<<<< Updated upstream
-=======
     private void PlayerSoundEvent(AudioClip Clip)
     {
         AudioSource localSource = Instantiate(SFXPlayer);
@@ -147,17 +151,13 @@ public class GhostEventHandler : MonoBehaviour
         localSource.PlayOneShot(Clip);
 
         Destroy(localSource.gameObject, Clip.length);
-
-        GHInstance.EndEvent();
     }
 
     private void LightFlickerEvent()
     {
         // Need lights.
-        GHInstance.EndEvent();
     }
 
->>>>>>> Stashed changes
     public void EndHaunt()
     {
         Debug.Log("End early");
@@ -186,6 +186,18 @@ public class GhostEventHandler : MonoBehaviour
         else if (chance == 2)
         {
             ShutDoors();
+        }
+        else if(chance == 3)
+        {
+            int SoundChance = Random.Range(1, WhisperSFXs.Length);
+
+            AudioClip WhisperSFX = WhisperSFXs[SoundChance];
+
+            PlayerSoundEvent(WhisperSFX);
+        } 
+        else if(chance == 4)
+        {
+            LightFlickerEvent();
         }
     }
 
