@@ -1,8 +1,15 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Scenes/NewMapScene/LightingData.asset.meta
 guid: 140756e2ab0835f4e8dc09aa79ba95a2
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 112000000
+========
+guid: 1e27b51b9bdb6fe4fa53bb0350bcb286
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+>>>>>>>> 3002bc6b20a6f807957a447c83446270b879eaa3:Assets/Scenes/NewMapScene/Global Volume Profile.asset.meta
   userData: 
   assetBundleName: 
   assetBundleVariant: 
