@@ -5,6 +5,7 @@ public class EnemyHitbox : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private PlayerStats PStats;
+    [SerializeField] private Animator GhostAnimator;
 
     private GhostEventHandler GEventHandler;
     private MainInput PlrInput;
@@ -30,11 +31,25 @@ public class EnemyHitbox : MonoBehaviour
 
         GameObject Hit = other.gameObject;
 
+        var direction = (Hit.transform.position - transform.position);
+
+        if (Physics.Raycast(transform.position, direction.normalized, out RaycastHit hit2, direction.magnitude))
+        {
+            Debug.Log(hit2);
+
+            if (hit2.transform != Hit.transform)
+            {
+                return;
+            }
+        }
+
         if (Hit.CompareTag("Player"))
         {
             if (PStats != null)
             {
                 PStats.TakeDamage();
+
+                GhostAnimator.SetTrigger("Attack");
 
                 if (GEventHandler != null)
                 {

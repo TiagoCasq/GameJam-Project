@@ -57,8 +57,6 @@ public class EnemyControler : MonoBehaviour
             case EnemyState.Patrolling:
                 Patrol();
 
-                GhostAnimator.SetBool("Walking", false);
-
                 if (distanceToPlayer <= detectionRange && CanSeePlayer())
                 {
                     _state = EnemyState.Following;
@@ -69,20 +67,21 @@ public class EnemyControler : MonoBehaviour
             case EnemyState.Following:
                 FollowPlayer();
 
-                GhostAnimator.SetBool("Walking", true);
-
                 if (!CanSeePlayer())
                 {
                     _timeSinceLostPlayer += Time.deltaTime;
                     if (_timeSinceLostPlayer >= losePlayerTimer)
                     {
                         _state = EnemyState.Patrolling;
+                        GhostAnimator.SetBool("Chasing", false);
                         GoToClosestPoint();
                     }
                 }
                 else
                 {
                     float Chance = Random.Range(0, ShutDoorMaxChance);
+
+                    GhostAnimator.SetBool("Chasing", true);
 
                     if (Chance <= ShutDoorChance)
                     {
@@ -102,6 +101,15 @@ public class EnemyControler : MonoBehaviour
 
         }
         Patrol();
+
+        if (_agent.isStopped)
+        {
+            GhostAnimator.SetBool("Walking", false);
+        }
+        else
+        {
+            GhostAnimator.SetBool("Walking", true);
+        }
     }
 
     private void Patrol()
@@ -120,11 +128,7 @@ public class EnemyControler : MonoBehaviour
         _isWaiting = true;
         _agent.isStopped = true;
 
-        GhostAnimator.SetBool("Walking", false);
-
         yield return new WaitForSeconds(patrolWaitTime);
-
-        GhostAnimator.SetBool("Walking", true);
 
         _agent.isStopped = false;
         GotoTheNextPoint();
