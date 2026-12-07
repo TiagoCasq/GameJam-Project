@@ -27,6 +27,7 @@ public class MainInput : MonoBehaviour
     [SerializeField] private GameObject IngameCursor;
     [SerializeField] private Canvas InteractUI;
     [SerializeField] private Clues ClueSO;
+    [SerializeField] private Clues BodyClueSO;
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
 
@@ -256,7 +257,7 @@ public class MainInput : MonoBehaviour
     }
 
     //Book Visuals
-    public void WriteClue(string NewClue, string NewDescription, bool Save)
+    public void WriteClue(string NewClue, string NewDescription, bool Save, int type)
     {
         if (Current_Clues >= 12)
         {
@@ -271,17 +272,28 @@ public class MainInput : MonoBehaviour
 
         NewHolder.SetActive(true);
 
-        NewHolder.GetComponent<RectTransform>().SetParent(Pages[Current_Page].GetComponent<Transform>(), false);
+        if(type == 1)
+        {
+            NewHolder.GetComponent<RectTransform>().SetParent(Pages[Current_Page].GetComponent<Transform>(), false);
+        } 
+        else
+        {
+            NewHolder.GetComponent<RectTransform>().SetParent(Pages[0].GetComponent<Transform>(), false);
+        }
+            
 
         Current_Clues++;
 
         Current_Page = (Current_Clues % 4 == 0) ? Current_Page + 1 : Current_Page;
 
-        if (Save)
+        if (Save && type == 1)
         {
             ClueSO.AddClue(NewClue, NewDescription);
+        } 
+        else if (Save && type == 0){
+            BodyClueSO.AddClue(NewClue, NewDescription);
         }
 
-        StartCoroutine(PopClue(NewClue));
+            StartCoroutine(PopClue(NewClue));
     }
 }

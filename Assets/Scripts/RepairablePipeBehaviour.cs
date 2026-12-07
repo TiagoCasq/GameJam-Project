@@ -17,6 +17,12 @@ public class RepairablePipeBehaviour : MonoBehaviour, Interaction
     private Renderer Object_Rederer;
     private PipeRepairPuzzle PuzzleScript;
 
+    private InteractUI InteractionManager;
+
+    private void Start()
+    {
+        InteractionManager = InteractUI.InteractionManager;
+    }
     private void Awake()
     {
         Object_Rederer = GetComponent<Renderer>();
@@ -35,7 +41,7 @@ public class RepairablePipeBehaviour : MonoBehaviour, Interaction
 
         } else
         {
-            Debug.Log("Battlepass");
+            InteractionManager.Warn("You dont have a repair kit on you");
         }
 
         

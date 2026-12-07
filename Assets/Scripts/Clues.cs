@@ -19,6 +19,13 @@ public class Clues : ScriptableObject
         Clue_Description.Clear();
     }
 
+    public void RemoveClue(string Clue)
+    {
+        int index = Clue_Names.IndexOf(Clue);
+        Clue_Names.Remove(Clue);
+        Clue_Description.RemoveAt(index);
+    }
+
     public void AddClue(string NewClue, string NewDescription)
     {
         Clue_Names.Add(NewClue);

@@ -248,7 +248,7 @@ public class GhostHandler : MonoBehaviour
                         return;
                     }
 
-                    PlrInput.WriteClue(CustomActivity, ActivityDescriptions[ActivityTypes.IndexOf(CustomActivity)], false);
+                    PlrInput.WriteClue(CustomActivity, ActivityDescriptions[ActivityTypes.IndexOf(CustomActivity)], false, 1);
                     CustomActivity = "null";
 
                 }
