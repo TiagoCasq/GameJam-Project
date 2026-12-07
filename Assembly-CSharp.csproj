@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\PauseUIBehaviour.cs" />
+    <Compile Include="Assets\Scripts\MediumTable.cs" />
     <Compile Include="Assets\Scripts\PlayerSurvivalSense.cs" />
     <Compile Include="Assets\Scripts\ToggleAble.cs" />
     <Compile Include="Assets\Scripts\GhostHandler.cs" />
@@ -74,6 +75,7 @@
     <Compile Include="Assets\Scripts\Clues.cs" />
     <Compile Include="Assets\Scripts\Collectible.cs" />
     <Compile Include="Assets\Scripts\SettingsUIBehaviour.cs" />
+    <Compile Include="Assets\Scripts\BodyClues.cs" />
     <Compile Include="Assets\Scripts\PlayerCameraControl.cs" />
     <Compile Include="Assets\Scripts\ClueSpawner.cs" />
     <Compile Include="Assets\Scripts\RepairablePipeBehaviour.cs" />

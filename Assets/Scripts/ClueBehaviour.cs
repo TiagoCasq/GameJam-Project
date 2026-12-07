@@ -19,7 +19,7 @@ public class ClueBehaviour : MonoBehaviour, Interaction
     {
         if (InputHandler != null)
         {
-            InputHandler.WriteClue(Clue_Name, Clue_Description, true);
+            InputHandler.WriteClue(Clue_Name, Clue_Description, true, 1);
             if (DestroyOnUse)
             {
                 Destroy(gameObject);
