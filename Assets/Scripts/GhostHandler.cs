@@ -278,7 +278,7 @@ public class GhostHandler : MonoBehaviour
         //Debug.Log(Pool);
         //Debug.Log(AvailableSpawns);
 
-        if (AvailableSpawns.Count > 0)
+        if (Pool.Count > 0)
         {
             for (int i = 0; i < AvailableSpawns.Count; i++)
             {

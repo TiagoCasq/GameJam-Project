@@ -8,17 +8,14 @@ public class Mediumtable : MonoBehaviour, Interaction
     [SerializeField] private float Hold_Duration;
 
     [SerializeField] private Clues BodyClues;
-    [SerializeField] private GameObject PlayerObject;
-    [SerializeField] private GameObject TargetPosition;
 
     private InteractUI InteractionManager;
-    private Vector3 InitialPosition;
-
-    private float AnimDurationPlaceHolder = 3;
+    private MediumUI UiMedium;
 
     private void Start()
     {
         InteractionManager = InteractUI.InteractionManager;
+        UiMedium = MediumUI.Instance;
     }
     public void Interact()
     {
@@ -31,36 +28,13 @@ public class Mediumtable : MonoBehaviour, Interaction
 
             BodyClues.RemoveClue(ChosenClue);
 
-            Debug.Log(ChosenClue);
-
-            InitialPosition = PlayerObject.transform.position;
-            PlayerObject.transform.position = TargetPosition.transform.position;
-
-            StartCoroutine(AnimationWait(AnimDurationPlaceHolder));
-
+            UiMedium.Session();
         } else
         {
             InteractionManager.Warn("You haven't found any body clues :(");
         }
         
     }
-
-    private IEnumerator AnimationWait(float AnimationDuration)
-    {
-        float timer = 0f;
-        while (timer < AnimationDuration)
-        {
-            Debug.Log("Step");
-            timer += Time.deltaTime;
-            yield return new WaitForEndOfFrame();
-        }
-
-        Debug.Log("End");
-
-        PlayerObject.transform.position = InitialPosition;
-
-    }
-
     public string GetText() {
         return Object_Text;
     }

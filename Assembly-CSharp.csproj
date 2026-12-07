@@ -89,6 +89,7 @@
     <Compile Include="Assets\Scripts\MainMenuUI.cs" />
     <Compile Include="Assets\Scripts\RandomSpawnBehaviour.cs" />
     <Compile Include="Assets\Scripts\GhostClueSO.cs" />
+    <Compile Include="Assets\Scripts\MediumUI.cs" />
     <Compile Include="Assets\Scripts\EndingGameScript.cs" />
     <Compile Include="Assets\Scripts\Settings.cs" />
     <Compile Include="Assets\Scripts\GhostEventHandler.cs" />

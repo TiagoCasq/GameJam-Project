@@ -68,6 +68,7 @@ public class MainInput : MonoBehaviour
     private int Current_Pair = 1;
 
     private List<string> ClueQueue = new List<string>();
+    private List<string> FoundAttributes = new();
     private bool WaitRunning = false;
     private bool PopUpDisplayed = false;
 
@@ -224,8 +225,8 @@ public class MainInput : MonoBehaviour
 
                     Busy = true;
 
-                    Right_Animator.SetTrigger("Flip_Right");
-                    Left_Animator.SetTrigger("Flip_Right");
+                    Right_Animator.SetTrigger("Flip");
+                    Left_Animator.SetTrigger("Flip");
 
                     CyclePages(true);
                 }
@@ -242,8 +243,8 @@ public class MainInput : MonoBehaviour
 
                     Busy = true;
 
-                    Right_Animator.SetTrigger("Flip");
-                    Left_Animator.SetTrigger("Flip");
+                    Right_Animator.SetTrigger("Flip_Right");
+                    Left_Animator.SetTrigger("Flip_Right");
 
                     CyclePages(true);
                 }
@@ -369,7 +370,6 @@ public class MainInput : MonoBehaviour
         {
             NewHolder.GetComponent<RectTransform>().SetParent(Pages[0].GetComponent<Transform>(), false);
         }
-            
 
         Current_Clues++;
 
