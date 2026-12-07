@@ -13,6 +13,7 @@ public class EnemyControler : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform[] routePoints;
+    [SerializeField] private Animator GhostAnimator;
 
     [Header("Settings")]
     [SerializeField] private float patrolWaitTime = 2f;
@@ -55,6 +56,7 @@ public class EnemyControler : MonoBehaviour
         {
             case EnemyState.Patrolling:
                 Patrol();
+
                 if (distanceToPlayer <= detectionRange && CanSeePlayer())
                 {
                     _state = EnemyState.Following;
@@ -64,18 +66,22 @@ public class EnemyControler : MonoBehaviour
 
             case EnemyState.Following:
                 FollowPlayer();
+
                 if (!CanSeePlayer())
                 {
                     _timeSinceLostPlayer += Time.deltaTime;
                     if (_timeSinceLostPlayer >= losePlayerTimer)
                     {
                         _state = EnemyState.Patrolling;
+                        GhostAnimator.SetBool("Chasing", false);
                         GoToClosestPoint();
                     }
                 }
                 else
                 {
                     float Chance = Random.Range(0, ShutDoorMaxChance);
+
+                    GhostAnimator.SetBool("Chasing", true);
 
                     if (Chance <= ShutDoorChance)
                     {
@@ -95,6 +101,15 @@ public class EnemyControler : MonoBehaviour
 
         }
         Patrol();
+
+        if (_agent.isStopped)
+        {
+            GhostAnimator.SetBool("Walking", false);
+        }
+        else
+        {
+            GhostAnimator.SetBool("Walking", true);
+        }
     }
 
     private void Patrol()
