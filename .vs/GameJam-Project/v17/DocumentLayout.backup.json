@@ -3,11 +3,15 @@
   "WorkspaceRootPath": "C:\\Users\\rodri\\GameJam-Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\ghostselectionbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\ghostselectionbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ghostselectionbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|c:\\users\\rodri\\gamejam-project\\assets\\scripts\\clues.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\clues.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\clues.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -27,10 +31,6 @@
       "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\maininput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ghosteventhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|C:\\Users\\rodri\\GameJam-Project\\assets\\scripts\\enemycontroler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11E96C19-0C4E-C257-32A6-CDC305DAB303}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemycontroler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -46,11 +46,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Clues.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\Clues.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Clues.cs",
@@ -58,12 +58,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Clues.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T01:40:30.326Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-08T01:40:30.326Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "GhostSelectionBehaviour.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostSelectionBehaviour.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostSelectionBehaviour.cs",
@@ -76,7 +75,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "GameOverScreen.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GameOverScreen.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GameOverScreen.cs",
@@ -88,15 +87,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
               "Title": "GhostEventHandler.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostEventHandler.cs",
               "ToolTip": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostEventHandler.cs",
               "RelativeToolTip": "Assets\\Scripts\\GhostEventHandler.cs",
-              "ViewState": "AgIAAEsAAAAAAAAAAAAgwHoAAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAwwK0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T20:23:18.605Z"
+              "WhenOpened": "2026-12-07T20:23:18.605Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -112,7 +112,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "OrbController.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\OrbController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\OrbController.cs",
@@ -124,7 +124,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "GhostHandler.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\GhostHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GhostHandler.cs",
@@ -148,7 +148,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "MainInput.cs",
               "DocumentMoniker": "C:\\Users\\rodri\\GameJam-Project\\Assets\\Scripts\\MainInput.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MainInput.cs",

@@ -24,6 +24,7 @@ public class GhostHandler : MonoBehaviour
     [SerializeField] private List<string> AggTypes = new();
     [ColorUsage(true, true)]
     [SerializeField] private List<Color> AggColor;
+    [ColorUsage(true, true)][SerializeField] private Color DefaultColor;
     [SerializeField] private List<float> AggTimes;
     [SerializeField] private float LoseTime = 3f;
     [SerializeField] private List<string> AggDescription;
@@ -199,17 +200,6 @@ public class GhostHandler : MonoBehaviour
                 CustomActivity = item;
                 EventCheck = ActivityIntervals[ActivityTypes.IndexOf(item)];
             }
-            else if (AggTypes.Contains(item))
-            {
-                int AggIndex = AggTypes.IndexOf(item);
-
-                var GoalColor = AggColor[AggIndex];
-
-                GhostMat.SetColor("_Fresnel_Color", GoalColor);
-                LoseTime = AggTimes[AggIndex];
-                CustomAgg = item;
-
-            }
             else if (item == "Heat")
             {
                 HeatReaction = true;
@@ -248,6 +238,23 @@ public class GhostHandler : MonoBehaviour
             else if (item == "Roams")
             {
                 HasAttachment = true;
+                GhostOrb.SetActive(true);
+            }
+
+            if (AggTypes.Contains(item))
+            {
+                int AggIndex = AggTypes.IndexOf(item);
+
+                var GoalColor = AggColor[AggIndex];
+
+                GhostMat.SetColor("_Fresnel_Color", GoalColor);
+                LoseTime = AggTimes[AggIndex];
+                CustomAgg = item;
+
+            }
+            else
+            {
+                GhostMat.SetColor("_Fresnel_Color", DefaultColor);
             }
         }
         Debug.Log(Current_Ghost);

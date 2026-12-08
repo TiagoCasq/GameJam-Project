@@ -27,6 +27,7 @@ public class MainInput : MonoBehaviour
     [SerializeField] private GameObject IngameCursor;
     [SerializeField] private Canvas InteractUI;
     [SerializeField] private Clues ClueSO;
+    [SerializeField] private Inventory InvSO;
     [SerializeField] private Clues BodyClueSO;
     [SerializeField] private GameObject[] Pages = new GameObject[6];
     [SerializeField] private int MaxPairs = 3;
@@ -141,15 +142,14 @@ public class MainInput : MonoBehaviour
     }
     void Start()
     {
-        if (ClueSO)
+        if (ClueSO != null)
         {
             ClueSO.Clear();
-            //Dictionary<int, string[]> ClueDictionary = ClueSO.GetClues();
+        }
 
-            //foreach (var item in ClueDictionary)
-            //{
-            //    WriteClue(item.Value[0], item.Value[1], false);
-            //}
+        if(InvSO != null)
+        {
+            InvSO.ResetValues();
         }
     }
 

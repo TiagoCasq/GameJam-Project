@@ -2,12 +2,21 @@ using NUnit.Framework;
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 [CreateAssetMenu(fileName = "Inventory", menuName = "New Inventory")]
 public class Inventory : ScriptableObject
 {
     [SerializeField] private string[] Inventory_Items = new string[10];
     [SerializeField] private int Max_Capacity = 10;
+
+    public void ResetValues()
+    {
+        for (int i = 0; i < Inventory_Items.Count(); i++)
+        {
+            Inventory_Items[i] = "";
+        }
+    }
 
     public int GetSlotsFilled()
     {

@@ -84,7 +84,7 @@ public class GhostEventHandler : MonoBehaviour
 
         if (HasAttachment)
         {
-            GhostOrb.transform.position = GHInstance.GetCurrentRoom().transform.position;
+            //GhostOrb.transform.position = GHInstance.GetCurrentRoom().transform.position;
             GhostOrb.SetActive(true);
         }
 
