@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 using TMPro;
 using System.Linq;
 
@@ -53,8 +54,6 @@ public class GhostSelectionBehaviour : MonoBehaviour
     {
         string ghost = GHInstance.GetGhost();
         string selectedGhost = GhostSelectionUI.options[GhostSelectionUI.value].text;
-
-        EndingScreen.gameObject.SetActive(true);
 
         if(selectedGhost == ghost)
         {

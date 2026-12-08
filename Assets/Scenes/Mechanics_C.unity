@@ -938,6 +938,8 @@ MonoBehaviour:
   Object_Text: Start a Ghost session
   Hold_Duration: 3
   BodyClues: {fileID: 11400000, guid: bb7ef90bf5e7c29448dbd9a3bf87f500, type: 2}
+  PlayerObject: {fileID: 0}
+  TargetPosition: {fileID: 0}
 --- !u!65 &210124249
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3098,7 +3100,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseUIBehaviour
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  MainMenu: 
   settingsUI: {fileID: 1030632744}
   mainUI: {fileID: 49655780}
   interactUI: {fileID: 1816925752}
@@ -7401,7 +7402,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MediumUI
   Text: {fileID: 742358790}
-  Spirit: {fileID: 0}
 --- !u!1 &1845206731
 GameObject:
   m_ObjectHideFlags: 0
