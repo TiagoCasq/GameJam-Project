@@ -16,7 +16,7 @@ public class GameOverScreen : MonoBehaviour
 
     public void QuitButton()
     {
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene("UIScene");
     }
 
     // Update is called once per frame

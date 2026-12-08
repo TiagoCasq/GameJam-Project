@@ -5466,7 +5466,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -7458,8 +7458,6 @@ MonoBehaviour:
   Object_Text: Contact Spirits
   Hold_Duration: 2
   BodyClues: {fileID: 11400000, guid: bb7ef90bf5e7c29448dbd9a3bf87f500, type: 2}
-  PlayerObject: {fileID: 0}
-  TargetPosition: {fileID: 0}
 --- !u!1001 &479533104
 PrefabInstance:
   m_ObjectHideFlags: 0
