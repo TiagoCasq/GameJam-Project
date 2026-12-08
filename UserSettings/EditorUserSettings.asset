@@ -21,6 +21,7 @@ EditorUserSettings:
       value: 5006075451060c095c5f5571137a0f44454e4d73297d77627e2c1861e0e23169
       flags: 0
     RecentlyUsedSceneGuid-2:
+<<<<<<< Updated upstream
       value: 5a53020000000f02090c0f71147b5a4410164e2b797f20662b7e4536b2b1606a
       flags: 0
     RecentlyUsedSceneGuid-3:
@@ -30,6 +31,24 @@ EditorUserSettings:
       value: 5404510557530c590b5a5c26407b5c4443164b782f797e34787e1b35bab53061
       flags: 0
     RecentlyUsedSceneGuid-5:
+      value: 5554510355510d0a590a5b7349765e134e4e412c2f2b20312c7c1e67e7b6326f
+=======
+      value: 5404510557530c590b5a5c26407b5c4443164b782f797e34787e1b35bab53061
+      flags: 0
+    RecentlyUsedSceneGuid-3:
+      value: 5a08575f5207595a0f5d59741173094444164f7d7d2a23317c7a4465bbe1646d
+      flags: 0
+    RecentlyUsedSceneGuid-4:
+      value: 5303550454015f03555d5f7015210d44154f1d7b7c7d71612e704565b0b46c3c
+      flags: 0
+    RecentlyUsedSceneGuid-5:
+      value: 5a53020000000f02090c0f71147b5a4410164e2b797f20662b7e4536b2b1606a
+      flags: 0
+    RecentlyUsedSceneGuid-6:
+      value: 01000d0357540b025d0f0971147a0644464f4e287c2a2064782a4d30e3b0666f
+>>>>>>> Stashed changes
+      flags: 0
+    RecentlyUsedSceneGuid-7:
       value: 5554510355510d0a590a5b7349765e134e4e412c2f2b20312c7c1e67e7b6326f
       flags: 0
     RecentlyUsedSceneGuid-6:

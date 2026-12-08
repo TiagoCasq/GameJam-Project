@@ -161,6 +161,7 @@ public class GhostEventHandler : MonoBehaviour
 
     private void PlayerSoundEvent(AudioClip Clip)
     {
+        SinceHaunt++;
         AudioSource localSource = Instantiate(SFXPlayer);
         localSource.transform.position = PlayerObject.transform.position;
         localSource.gameObject.transform.SetParent(PlayerObject.transform);
@@ -168,11 +169,14 @@ public class GhostEventHandler : MonoBehaviour
         localSource.PlayOneShot(Clip);
 
         Destroy(localSource.gameObject, Clip.length);
+        GHInstance.EndEvent();
     }
 
     private void LightFlickerEvent()
     {
         // Need lights.
+        SinceHaunt++;
+        GHInstance.EndEvent();
     }
 
     public void EndHaunt()

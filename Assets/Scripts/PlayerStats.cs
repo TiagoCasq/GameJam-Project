@@ -14,7 +14,11 @@ public class PlayerStats : ScriptableObject
         CurrentHealth--;
         if (CurrentHealth <= 0)
         {
-            SceneManager.LoadScene(0);
+            //SceneManager.LoadScene(0);
+            if (GameOverScreen.GameOver != null)
+            {
+                GameOverScreen.GameOver.End();
+            }
         }
     }
 
