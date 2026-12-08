@@ -322,7 +322,7 @@ public class GhostHandler : MonoBehaviour
         EventHandler = GhostEventHandler.Instance;
         PlrInput = MainInput.InputHandler;
 
-        if (Attached)
+        if (HasAttachment)
         {
             GhostOrb.SetActive(true);
         }
